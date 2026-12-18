@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علاقات المودات | Minecraft Modpack Relations</title>
+<meta name="description" content="استعرض مودباتات ماين كرافت من Modrinth و CurseForge، اعرض تبعياتها (Relations)، واحصل على شرح عربي بالذكاء الاصطناعي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* احتياطي: إن فشل تحميل المكتبات من cdnjs (شبكة محجوبة أو ضعيفة) تُجرّب مصادر بديلة تلقائياً */
+(function(){
+  function chain(names,factory){
+    function next(i){
+      if(i>=names.length)return;
+      var s=document.createElement('script');
+      s.src=names[i];
+      s.onload=function(){};
+      s.onerror=function(){s.remove();next(i+1);};
+      document.head.appendChild(s);
+    }
+    next(0);
+  }
+  if(!window.JSZip){
+    chain([
+      'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+      'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js',
+      'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+    ]);
+  }
+  if(!window.html2canvas){
+    chain([
+      'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+      'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+    ]);
+  }
+})();
+</script>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f172a; --panel:#131d33; --panel2:#182542;
+  --border:rgba(148,163,184,.14); --border2:rgba(148,163,184,.25);
+  --text:#e6edf7; --muted:#93a4bd; --faint:#64748b;
+  --accent:#34d399; --accent2:#10b981; --accent-dark:#059669;
+  --cf:#f16436; --mr:#00af54;
+  --danger:#f87171; --warn:#fbbf24; --info:#60a5fa;
+  --radius:14px; --radius-s:9px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16,185,129,.12), transparent),
+    radial-gradient(ellipse 40% 30% at 90% 10%, rgba(241,100,54,.05), transparent);
+  background-attachment:fixed;
+}
+::selection{background:rgba(52,211,153,.35)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:#243450;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#2f4266}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,16,32,.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.hwrap{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:38px;height:38px;flex-shrink:0}
+.logo .t1{font-size:19px;font-weight:700;line-height:1.2}
+.logo .t2{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.hbtns{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  padding:9px 16px;border-radius:var(--radius-s);font-size:13.5px;font-weight:600;
+  border:1px solid var(--border2);background:var(--panel);color:var(--text);
+  transition:all .18s ease;white-space:nowrap;
+}
+.btn:hover{background:var(--panel2);border-color:rgba(52,211,153,.5);transform:translateY(-1px)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent2),var(--accent-dark));
+  border-color:transparent;color:#04170f;
+}
+.btn.primary:hover{filter:brightness(1.12);box-shadow:0 4px 18px rgba(16,185,129,.35)}
+.btn.danger{color:var(--danger)}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.btn svg{width:15px;height:15px}
+.keydot{width:9px;height:9px;border-radius:50%;background:var(--danger);display:inline-block}
+.keydot.on{background:var(--accent);box-shadow:0 0 8px rgba(52,211,153,.8)}
+
+/* ===== Hero ===== */
+.hero{max-width:1200px;margin:0 auto;padding:34px 20px 10px}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:8px}
+.hero h1 b{color:var(--accent)}
+.hero p.sub{color:var(--muted);font-size:14.5px;margin-bottom:20px;max-width:720px;line-height:1.9}
+.linkbox{
+  display:flex;gap:10px;background:var(--panel);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.linkbox input{
+  flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);padding:12px 16px;font-size:14px;outline:none;min-width:0;
+  transition:border-color .18s;
+}
+.linkbox input:focus{border-color:var(--accent2)}
+.linkbox input::placeholder{color:var(--faint)}
+.zonedrop{
+  margin-top:12px;border:1.5px dashed var(--border2);border-radius:var(--radius);
+  padding:18px;text-align:center;color:var(--muted);font-size:13.5px;
+  transition:all .2s;background:rgba(19,29,51,.4);
+}
+.zonedrop b{color:var(--text)}
+.zonedrop.hover{border-color:var(--accent);background:rgba(16,185,129,.08);color:var(--accent)}
+.zonedrop input{display:none}
+
+/* ===== Toolbar ===== */
+.toolbar{
+  max-width:1200px;margin:26px auto 0;padding:0 20px;
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:5px}
+.tab{padding:7px 16px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--accent2);color:#04170f}
+.searchwrap{flex:1;min-width:220px;position:relative}
+.searchwrap svg{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.searchwrap input{
+  width:100%;background:var(--panel);border:1px solid var(--border);border-radius:11px;
+  color:var(--text);padding:10px 38px 10px 14px;font-size:13.5px;outline:none;
+}
+.searchwrap input:focus{border-color:var(--accent2)}
+.countinfo{font-size:12.5px;color:var(--faint)}
+
+/* ===== Grid & Cards ===== */
+.grid{
+  max-width:1200px;margin:18px auto 40px;padding:0 20px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:all .2s ease;
+  animation:fadeUp .35s ease both;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(52,211,153,.45);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chead{padding:16px 16px 10px;display:flex;gap:12px;align-items:flex-start}
+.cicon{width:52px;height:52px;border-radius:11px;object-fit:cover;background:var(--panel2);flex-shrink:0;border:1px solid var(--border)}
+.cicon.nopic{display:flex;align-items:center;justify-content:center;color:var(--faint);font-weight:700;font-size:20px}
+.ctitle{font-size:15px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.2px}
+.badge.cf{background:rgba(241,100,54,.16);color:#ff9d78;border:1px solid rgba(241,100,54,.35)}
+.badge.mr{background:rgba(0,175,84,.15);color:#5be6a1;border:1px solid rgba(0,175,84,.35)}
+.chip{font-size:10.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);padding:3px 8px;border-radius:99px}
+.cdesc{padding:0 16px;color:var(--muted);font-size:12.5px;line-height:1.8;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:56px}
+.cstats{display:flex;gap:14px;padding:10px 16px 0;font-size:12px;color:var(--faint)}
+.cstats svg{width:13px;height:13px;vertical-align:-2px;margin-inline-end:3px}
+.cbtns{display:flex;gap:8px;padding:12px 16px 16px}
+.cbtns .btn{flex:1;padding:8px 6px;font-size:12.5px}
+
+/* ===== Skeleton ===== */
+.sk{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);height:238px;overflow:hidden;position:relative}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(148,163,184,.09),transparent);transform:translateX(-100%);animation:shim 1.4s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+
+/* ===== Filter bar ===== */
+.filterbar{max-width:1200px;margin:12px auto 0;padding:0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fgroup{display:flex;gap:5px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:5px;flex-wrap:wrap}
+.flbl{font-size:11.5px;color:var(--faint);padding-inline:6px 2px}
+.fchip{padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);transition:all .15s;border:1px solid transparent}
+.fchip:hover{color:var(--text)}
+.fchip.active{background:rgba(52,211,153,.12);color:var(--accent);border-color:rgba(52,211,153,.4)}
+.dlrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.dlrow .hint{font-size:11.5px;color:var(--faint);line-height:1.6}
+
+/* ===== Modal ===== */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:rgba(5,8,18,.72);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 16px;
+}
+.overlay.open{display:flex}
+.modal{
+  width:100%;max-width:860px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:18px;animation:pop .25s ease both;margin:auto 0;
+}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:none}}
+.mhead{display:flex;gap:16px;padding:22px 24px 16px;border-bottom:1px solid var(--border);align-items:flex-start}
+.mhead img.micon{width:74px;height:74px;border-radius:14px;object-fit:cover;border:1px solid var(--border2);background:var(--panel)}
+.mhead .mi{flex:1;min-width:0}
+.mhead h2{font-size:20px;font-weight:700;line-height:1.4}
+.mhead .msub{color:var(--muted);font-size:13px;margin-top:4px}
+.mclose{width:36px;height:36px;border-radius:10px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;transition:all .15s}
+.mclose:hover{background:var(--panel2);color:var(--danger)}
+.mbody{padding:18px 24px 26px}
+.statrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 13px;font-size:12.5px;color:var(--muted)}
+.stat b{color:var(--text);font-size:13.5px;display:block;margin-top:2px}
+.sect{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.sect h3{font-size:14.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sect h3 .tag{font-size:10px;font-weight:700;color:var(--accent);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);padding:2px 8px;border-radius:99px}
+.ar-box{background:rgba(16,185,129,.06);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:14px;font-size:14px;line-height:2;color:#d9f7e8;white-space:pre-wrap}
+.ar-box.empty{color:var(--faint);background:var(--bg2);border-color:var(--border)}
+details.orig{margin-top:10px}
+details.orig summary{color:var(--faint);font-size:12px;cursor:pointer}
+details.orig .otext{color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:8px;max-height:180px;overflow-y:auto;white-space:pre-wrap;background:var(--bg2);padding:10px;border-radius:8px;border:1px solid var(--border)}
+.vsel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.vsel select{
+  background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:9px;
+  padding:8px 12px;font-size:13px;outline:none;max-width:340px;
+}
+.vsel .lbl{font-size:12.5px;color:var(--muted)}
+.spin{
+  width:26px;height:26px;border:3px solid rgba(52,211,153,.2);border-top-color:var(--accent);
+  border-radius:50%;animation:rot .8s linear infinite;margin:18px auto;
+}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loadtxt{text-align:center;color:var(--faint);font-size:12.5px;padding-bottom:12px}
+
+/* rows */
+.modrow{
+  display:flex;gap:12px;align-items:flex-start;background:var(--bg2);
+  border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;
+  transition:border-color .15s;
+}
+.modrow:hover{border-color:var(--border2)}
+.modrow .micn{width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--panel2);flex-shrink:0;border:1px solid var(--border)}
+.modrow .mbody-r{flex:1;min-width:0}
+.modrow .rtitle{font-size:14px;font-weight:700}
+.modrow .rtitle a{color:var(--text)}
+.modrow .rtitle a:hover{color:var(--accent)}
+.modrow .rdesc{color:var(--muted);font-size:12px;line-height:1.7;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.modrow .rar{color:#a7f3d0;font-size:12.5px;line-height:1.9;margin-top:6px;white-space:pre-wrap;display:none}
+.modrow .rar.show{display:block}
+.rbtns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.rbtns .btn{padding:6px 10px;font-size:11.5px}
+.relcount{font-size:12px;color:var(--muted);margin-inline-start:auto;align-self:center}
+.progressbar{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width .3s}
+
+/* groups (per-mod relations) */
+.group{margin-bottom:12px}
+.group h4{font-size:12.5px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.group h4 .cnt{background:var(--bg2);border:1px solid var(--border);padding:1px 8px;border-radius:99px;font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.pchip{
+  display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:99px;padding:5px 12px 5px 8px;font-size:12px;transition:all .15s;color:var(--text);
+}
+.pchip:hover{border-color:var(--accent2);text-decoration:none;transform:translateY(-1px)}
+.pchip img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.pchip.none{color:var(--faint);cursor:default;border-style:dashed}
+.g-required h4{color:#fda4af}.g-optional h4{color:var(--warn)}.g-embedded h4{color:#7dd3fc}.g-incompatible h4{color:var(--danger)}
+
+/* dropzone inside modal */
+.zmini{
+  border:1.5px dashed var(--border2);border-radius:12px;padding:22px;text-align:center;
+  color:var(--muted);font-size:13px;transition:all .2s;
+}
+.zmini.hover{border-color:var(--accent);background:rgba(16,185,129,.07)}
+.zmini b{color:var(--accent);cursor:pointer}
+.note{
+  background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);border-radius:10px;
+  padding:11px 14px;font-size:12.5px;color:#fde68a;line-height:1.9;margin-bottom:12px;
+}
+.note.info{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25);color:#bfdbfe}
+
+/* ===== Settings ===== */
+.setrow{margin-bottom:16px}
+.setrow label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.setrow .desc{font-size:12px;color:var(--faint);margin-top:5px;line-height:1.8}
+.setrow input[type=password],.setrow input[type=text],.setrow select{
+  width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;
+  color:var(--text);padding:11px 14px;font-size:13.5px;outline:none;direction:ltr;text-align:left;
+}
+.setrow input:focus,.setrow select:focus{border-color:var(--accent2)}
+.keywrap{position:relative}
+.keywrap .eye{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);color:var(--faint);font-size:12px;padding:4px}
+.guide{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0}
+.guide summary{padding:11px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--info);list-style:none}
+.guide summary::before{content:'+ '}
+.guide[open] summary::before{content:'- '}
+.guide ol{padding:0 30px 14px;font-size:12.5px;color:var(--muted);line-height:2.2}
+.guide a{word-break:break-all}
+
+/* ===== Update banner ===== */
+#updBanner{display:none;position:relative;z-index:40}
+#updBanner .updwrap{max-width:1200px;margin:10px auto 0;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(16,185,129,.06));border:1px solid rgba(52,211,153,.45);border-radius:12px;font-size:13.5px;color:#a7f3d0;box-shadow:0 6px 22px rgba(16,185,129,.12)}
+#updBanner .updwrap svg{width:17px;height:17px;flex-shrink:0}
+#updBanner .updwrap b{color:#fff}
+
+/* ===== Toast ===== */
+#toasts{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:8px;width:min(480px,92vw)}
+.toast{
+  background:var(--panel2);border:1px solid var(--border2);border-radius:11px;padding:12px 16px;
+  font-size:13px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:fadeUp .25s ease both;
+}
+.toast.error{border-color:rgba(248,113,113,.5);color:#fecaca}
+.toast.success{border-color:rgba(52,211,153,.5);color:#a7f3d0}
+.toast.info{color:#bfdbfe}
+
+/* ===== دليل الاستخدام (قسم مدمج) ===== */
+.gwrap{line-height:1.9}
+.gintro{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px 22px;margin-bottom:8px;overflow:hidden}
+.gintro::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent2),rgba(16,185,129,.05))}
+.gbadge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.10);color:var(--accent);border-radius:99px;padding:6px 15px;font-size:12px;font-weight:600}
+.gbadge i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.gintro h1{font-size:25px;font-weight:700;line-height:1.55;margin:14px 0 8px}
+.gintro h1 b{color:var(--accent)}
+.gintro .gsub{color:var(--muted);font-size:13.5px;line-height:2;margin-bottom:16px;max-width:640px}
+.gmeta{display:flex;flex-wrap:wrap;gap:10px}
+.gmcard{flex:1 1 150px;min-width:150px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px 15px}
+.gmcard .k{font-size:11px;color:var(--faint);margin-bottom:4px}
+.gmcard .v{font-size:14px;font-weight:700;direction:ltr;text-align:left;color:var(--accent)}
+.gmcard .v.ar{direction:rtl;text-align:right;color:var(--text)}
+.gsec{margin-top:22px}
+.gsec-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:3px 12px}
+.gsec-title{font-size:19px;font-weight:700;margin:8px 0 4px;line-height:1.5}
+.gsec-title b{color:var(--accent)}
+.gdivider{height:2px;background:linear-gradient(90deg,var(--accent2),rgba(16,185,129,.06));border-radius:2px;margin:8px 0 14px}
+.gbody-text{color:var(--muted);font-size:13.5px;line-height:2.05;margin-bottom:12px}
+.gbody-text b{color:var(--text)}
+.gcard{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:11px;break-inside:avoid}
+.gcard h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.gcard h4 .n{display:inline-flex;width:22px;height:22px;border-radius:7px;margin-inline-end:8px;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.4);color:var(--accent);font-size:12px;font-weight:700;align-items:center;justify-content:center;vertical-align:-4px}
+.gcard p{color:var(--muted);font-size:12.8px;line-height:2;margin:0}
+.gcard p b{color:var(--text)}
+.gsteps{counter-reset:gst;margin:4px 0 12px;padding:0;list-style:none}
+.gsteps li{counter-increment:gst;position:relative;padding-inline-start:42px;margin-bottom:8px;color:var(--muted);font-size:13px;line-height:2}
+.gsteps li::before{content:counter(gst);position:absolute;inset-inline-start:0;top:6px;width:26px;height:26px;border-radius:8px;background:rgba(16,185,129,.13);border:1px solid rgba(52,211,153,.4);color:var(--accent);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.gsteps li b{color:var(--text)}
+.gchips{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 12px}
+.gchip{flex:1 1 150px;min-width:150px;border-radius:11px;padding:10px 13px;border:1px solid var(--border);background:var(--bg2);break-inside:avoid}
+.gchip .t{font-size:13px;font-weight:700;margin-bottom:2px}
+.gchip .d{font-size:11.5px;color:var(--muted);line-height:1.9}
+.gchip.req{border-color:rgba(248,113,113,.45)} .gchip.req .t{color:#fda4af}
+.gchip.opt{border-color:rgba(251,191,36,.45)} .gchip.opt .t{color:#fbbf24}
+.gchip.emb{border-color:rgba(125,211,252,.45)} .gchip.emb .t{color:#7dd3fc}
+.gchip.inc{border-color:rgba(248,113,113,.55)} .gchip.inc .t{color:#f87171}
+.gcodebox{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.75;background:#0a0f1e;border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:#a5c8ff;margin:8px 0 12px;white-space:pre-wrap;overflow-x:auto}
+.gtip{border-inline-start:3px solid var(--accent);background:rgba(16,185,129,.07);border-radius:10px;padding:11px 14px;font-size:12.6px;color:#c6f6e5;line-height:2;margin:0 0 12px;break-inside:avoid}
+.gtip b{color:var(--accent)}
+.gwarn{border-inline-start:3px solid #fbbf24;background:rgba(251,191,36,.07);border-radius:10px;padding:11px 14px;font-size:12.6px;color:#fde9b8;line-height:2;margin:0 0 12px;break-inside:avoid}
+.gwarn b{color:#fbbf24}
+.gend{background:var(--panel);border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:22px;text-align:center;margin-top:22px}
+.gend h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.gend h3 b{color:var(--accent)}
+.gend p{color:var(--muted);font-size:12.8px;line-height:2;max-width:520px;margin:0 auto}
+
+/* ===== مركز التحديث (قسم مدمج) ===== */
+.uc-verrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.uc-verbox{flex:1;min-width:150px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px 15px}
+.uc-verbox .lbl{font-size:11.5px;color:var(--faint);margin-bottom:5px}
+.uc-verbox .val{font-size:19px;font-weight:800;direction:ltr;text-align:left}
+.uc-verbox.me .val{color:var(--accent)}
+.uc-status{border-radius:11px;padding:13px 15px;font-size:13.5px;line-height:1.9;border:1px solid var(--border);background:var(--bg2);color:var(--muted);margin-bottom:14px}
+.uc-status.ok{background:rgba(16,185,129,.08);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+.uc-status.bad{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.35);color:#fecaca}
+.uc-status .uc-notes{margin-top:7px;font-size:12.5px;color:var(--muted)}
+
+/* ===== طباعة دليل الاستخدام ===== */
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  html,body{background:#fff!important}
+  body>*{display:none!important}
+  #printArea{display:block!important;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;line-height:1.85;color:#1e293b;background:#fff}
+  #printArea *{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important}
+  #printArea .gp-head{border-bottom:2.5px solid #10b981;padding-bottom:12px;margin-bottom:16px}
+  #printArea .gp-t{font-size:23px;font-weight:800;color:#065f46}
+  #printArea .gp-s{font-size:11px;color:#475569;margin-top:3px;direction:ltr;text-align:left}
+  #printArea .gp-m{font-size:11px;color:#64748b;margin-top:4px}
+  #printArea .gintro,#printArea .gmeta,#printArea .gbadge{display:none}
+  #printArea .gsec{margin-top:15px}
+  #printArea .gsec-tag{background:#ecfdf5;border:1px solid #6ee7b7;color:#047857;font-size:10px;padding:2px 10px;font-weight:700}
+  #printArea .gsec-title{font-size:16.5px;color:#0f172a;margin:6px 0 3px}
+  #printArea .gsec-title b{color:#059669}
+  #printArea .gdivider{background:#d1fae5;height:1.5px;margin:6px 0 10px}
+  #printArea .gbody-text{color:#334155;font-size:11.5px;line-height:1.9;margin-bottom:9px}
+  #printArea .gbody-text b{color:#0f172a}
+  #printArea .gcard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px;margin-bottom:9px;page-break-inside:avoid}
+  #printArea .gcard h4{font-size:12.5px;color:#0f172a}
+  #printArea .gcard h4 .n{background:#ecfdf5;border:1px solid #6ee7b7;color:#047857}
+  #printArea .gcard p{color:#475569;font-size:11px;line-height:1.85}
+  #printArea .gcard p b{color:#0f172a}
+  #printArea .gsteps li{color:#334155;font-size:11px;padding-inline-start:36px;margin-bottom:6px}
+  #printArea .gsteps li::before{background:#ecfdf5;border:1px solid #6ee7b7;color:#047857;width:22px;height:22px;top:4px;font-size:11px}
+  #printArea .gsteps li b{color:#0f172a}
+  #printArea .gchips{gap:7px}
+  #printArea .gchip{background:#f8fafc;border:1px solid #e2e8f0;padding:8px 11px}
+  #printArea .gchip .d{color:#475569;font-size:10.5px}
+  #printArea .gchip.req{border-color:#fca5a5} #printArea .gchip.req .t{color:#b91c1c}
+  #printArea .gchip.opt{border-color:#fcd34d} #printArea .gchip.opt .t{color:#b45309}
+  #printArea .gchip.emb{border-color:#7dd3fc} #printArea .gchip.emb .t{color:#0369a1}
+  #printArea .gchip.inc{border-color:#f87171} #printArea .gchip.inc .t{color:#b91c1c}
+  #printArea .gcodebox{background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;font-size:9.5px}
+  #printArea .gcodebox .lbl{color:#64748b!important}
+  #printArea .gtip{background:#ecfdf5;color:#065f46;border-inline-start-color:#10b981}
+  #printArea .gtip b{color:#047857}
+  #printArea .gwarn{background:#fffbeb;color:#92400e;border-inline-start-color:#f59e0b}
+  #printArea .gwarn b{color:#b45309}
+  #printArea .gend{background:#f8fafc;border:1px solid #d1fae5;color:#334155;text-align:center;padding:14px;margin-top:16px;page-break-inside:avoid}
+  #printArea .gend h3{color:#0f172a;font-size:14px}
+  #printArea .gend h3 b{color:#059669}
+  #printArea .gend p{color:#475569;font-size:11px;max-width:none}
+  #printArea .gp-end{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;color:#64748b;font-size:10px;text-align:center}
+}
+
+footer{border-top:1px solid var(--border);margin-top:30px;padding:22px 20px 30px;text-align:center;color:var(--faint);font-size:12px;line-height:2}
+footer b{color:var(--muted)}
+@media(max-width:640px){
+  .hero h1{font-size:21px}
+  .linkbox{flex-direction:column}
+  .modal{max-width:100%}
+  .mhead{flex-wrap:wrap}
+  .modrow{flex-wrap:wrap}
+  .rbtns{width:100%;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect x="4" y="4" width="40" height="40" rx="9" fill="#0e2a1e" stroke="#34d399" stroke-width="2.5"/>
+        <rect x="4" y="4" width="40" height="13" rx="9" fill="#10b981"/>
+        <rect x="4" y="14" width="40" height="3" fill="#059669"/>
+        <rect x="12" y="24" width="6" height="10" rx="1.5" fill="#34d399"/>
+        <rect x="30" y="24" width="6" height="10" rx="1.5" fill="#34d399"/>
+        <rect x="18" y="36" width="12" height="5" rx="1.5" fill="#059669"/>
+      </svg>
+      <div>
+        <div class="t1">علاقات المودات</div>
+        <div class="t2">Minecraft Modpack Relations — Modrinth + CurseForge</div>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="btn sm" id="btnGuide" title="دليل الاستخدام الكامل بالعربية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        دليل الاستخدام
+      </button>
+      <button class="btn sm" id="btnUpdate" title="مركز تحديث الموقع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 3"/><path d="M21 3v6h-6"/></svg>
+        التحديث
+      </button>
+      <button class="btn sm" id="btnSettings" title="إعدادات الذكاء الاصطناعي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        الإعدادات
+        <span class="keydot" id="keyDot"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="updBanner"><div class="updwrap">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 3"/><path d="M21 3v6h-6"/></svg>
+  <span>يتوفر <b>تحديث جديد للموقع</b> — النسخة <b id="updVer" style="direction:ltr;display:inline-block"></b><span id="updNotes" style="color:#93a4bd"></span></span>
+  <span style="margin-inline-start:auto;display:flex;gap:8px">
+    <button class="btn sm primary" id="btnUpdNow">تحميل التحديث</button>
+    <button class="btn sm" id="btnUpdLater">لاحقاً</button>
+  </span>
+</div></div>
+
+<section class="hero">
+  <h1>اكتشف <b>مودباتات ماين كرافت</b> وكل تبعياتها (Relations)</h1>
+  <p class="sub">مودبات (Modpack) يعني حزمة كاملة من المودات الجاهزة للتثبيت. هنا تستعرض أشهر الحزم من موقعي <b>Modrinth</b> و <b>CurseForge</b>، وتضغط زر التبعيات لعرض كل المودات داخل الحزمة وعلاقات كل مود، مع <b>شرح عربي بالذكاء الاصطناعي (Gemini)</b> للحزمة وكل مود.</p>
+  <div class="linkbox">
+    <input type="text" id="linkInput" placeholder="الصق رابط مودبات أو مود من Modrinth أو CurseForge… مثال: https://modrinth.com/modpack/fabulously-optimized" spellcheck="false">
+    <button class="btn primary" id="btnGo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      تحليل الرابط وعرض الـ Relations
+    </button>
+  </div>
+  <label class="zonedrop" id="dropZone">
+    <input type="file" id="zipInput" accept=".zip,.mrpack">
+    أو اسحب وأفلت <b>ملف مودبات (zip أو mrpack)</b> هنا — يقرأ الموقع manifest.json لـ CurseForge أو modrinth.index.json لـ Modrinth ويعرض قائمة المودات وتبعياتها
+  </label>
+</section>
+
+<div class="toolbar">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-f="all">الكل</button>
+    <button class="tab" data-f="modrinth">Modrinth</button>
+    <button class="tab" data-f="curseforge">CurseForge</button>
+  </div>
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" id="searchInput" placeholder="ابحث عن مودبات بالاسم — في Modrinth مباشرة وفي CurseForge الرسمي بعد إضافة المفتاح المجاني…" spellcheck="false">
+  </div>
+  <div class="countinfo" id="countInfo"></div>
+</div>
+
+<div class="filterbar">
+  <div class="fgroup" id="loaderChips">
+    <span class="flbl">المحمل (Loader):</span>
+    <button class="fchip active" data-loader="any">الكل</button>
+    <button class="fchip" data-loader="forge">فورج Forge</button>
+    <button class="fchip" data-loader="fabric">فابريك Fabric</button>
+    <button class="fchip" data-loader="neoforge">نيو فورج NeoForge</button>
+    <button class="fchip" data-loader="quilt">كويلت Quilt</button>
+  </div>
+  <div class="fgroup" id="sortChips">
+    <span class="flbl">الترتيب:</span>
+    <button class="fchip active" data-sort="downloads">الأكثر تحميلاً</button>
+    <button class="fchip" data-sort="updated">الأحدث تحديثاً</button>
+  </div>
+</div>
+
+<div class="note" id="cfBanner" style="display:none;margin:0 0 16px;line-height:2.1">
+  <b>لعرض مئات المودبات من curseforge.com مباشرة + البحث الرسمي الفوري داخل كل الحزم:</b> أضف مفتاح CurseForge API المجاني (دقيقتان) —
+  <button class="btn sm primary" id="btnOpenSetCf" type="button">إضافة المفتاح من الإعدادات</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div id="moreWrap" style="text-align:center;padding:4px 0 10px"><button class="btn" id="btnMore">تحميل المزيد من المودبات</button></div>
+
+<!-- Modal main -->
+<div class="overlay" id="ovMain">
+  <div class="modal">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Modal relations (per-mod) -->
+<div class="overlay" id="ovRel">
+  <div class="modal" style="max-width:680px">
+    <div id="relContent"></div>
+  </div>
+</div>
+
+<!-- Modal settings -->
+<div class="overlay" id="ovSet">
+  <div class="modal" style="max-width:560px">
+    <div class="mhead">
+      <div class="mi"><h2>الإعدادات — Gemini و CurseForge API</h2><div class="msub">المفاتيح محفوظة في متصفحك فقط ولا تُرسل لأي طرف آخر</div></div>
+      <button class="mclose" data-close="ovSet">&#10005;</button>
+    </div>
+    <div class="mbody">
+      <div class="setrow">
+        <label>مفتاح Gemini API</label>
+        <div class="keywrap">
+          <input type="password" id="apiKey" placeholder="AIzaSy…" spellcheck="false" autocomplete="off">
+          <button class="eye" id="btnEye" type="button">إظهار</button>
+        </div>
+        <div class="desc">الترجمة العربية للحزم والمودات تتم عبر Google Gemini. بدون مفتاح، سيظهر الشرح بالإنجليزية فقط.</div>
+      </div>
+      <div class="setrow">
+        <label>الموديل المستخدم للترجمة</label>
+        <select id="aiModel">
+          <option value="gemini-2.5-flash">gemini-2.5-flash — سريع وأفضل خيار مجاني (موصى به)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash — أقدم وأسرع</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro — الأدق لكن حصته الأقل</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite — الأسرع والأخف</option>
+        </select>
+      </div>
+      <div class="setrow">
+        <details class="guide" id="guideBox">
+          <summary>كيف أحصل على مفتاح Gemini مجاناً؟ (خطوات)</summary>
+          <ol>
+            <li>افتح الموقع: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+            <li>سجّل الدخول بحساب Google العادي (مجاني).</li>
+            <li>اضغط زر <b>Create API key</b>.</li>
+            <li>اختر مشروعاً جديداً (New project) أو اترك الافتراضي.</li>
+            <li>سيظهر مفتاح يبدأ بـ <b>AIzaSy…</b> — انسخه والصقه هنا فوق ثم اضغط حفظ.</li>
+            <li>الحصة المجانية تكفي لترجمة مئات المودات يومياً بموديل gemini-2.5-flash.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="setrow" style="border-top:1px solid var(--border);padding-top:16px;margin-top:6px">
+        <label>مفتاح CurseForge API (اختياري — يفتح التصفح الكامل من curseforge.com)</label>
+        <div class="keywrap">
+          <input type="password" id="cfKey" placeholder="$2a$10$…" spellcheck="false" autocomplete="off">
+          <button class="eye" id="btnEyeCf" type="button">إظهار</button>
+        </div>
+        <div class="desc">بدون المفتاح يعمل الموقع بكامل ميزاته مع Modrinth وروابط CurseForge وقائمة مختارة من أشهر حزمها. <b>مع المفتاح المجاني</b> تتصفح أحدث مئات المودبات من CurseForge الرسمي مع بحث فوري داخل كل الحزم. المفتاح يُحفظ في متصفحك فقط والطلبات تذهب من متصفحك مباشرة إلى CurseForge، وإن منع المتصفح الاتصال المباشر (CORS) تمرّ تلقائياً عبر وسيط آمن مع مفتاحك.</div>
+        <details class="guide">
+          <summary>كيف أحصل على مفتاح CurseForge API مجاناً؟ (دقيقتان)</summary>
+          <ol>
+            <li>افتح: <a href="https://console.curseforge.com/" target="_blank" rel="noopener">console.curseforge.com</a></li>
+            <li>سجّل الدخول بحساب CurseForge العادي (أو أنشئ حساباً مجانياً).</li>
+            <li>اقبل شروط الاستخدام ثم اضغط زر <b>Create API Key</b>.</li>
+            <li>سيظهر مفتاح طويل يبدأ بـ <b>$2a$10$…</b> — انسخه كاملاً والصقه هنا ثم اضغط حفظ.</li>
+            <li>إن لم يظهر خيار إنشاء المفتاح تأكد أنك سجّلت الدخول ووافقت على شروط المطورين.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="setrow" style="border-top:1px solid var(--border);padding-top:16px;margin-top:6px">
+        <label>تحديثات الموقع — نسختك الحالية: <b id="verNow" style="direction:ltr;display:inline-block">—</b></label>
+        <div class="desc" id="updStatus">اضغط «التحقق من التحديثات الآن» لفحص وجود نسخة أحدث.</div>
+        <div class="keywrap" style="margin-top:8px">
+          <input type="text" id="updUrl" placeholder="رابط ملف التحديث manifest.json — اتركه فارغاً للرابط الافتراضي" spellcheck="false" autocomplete="off" style="direction:ltr;text-align:left">
+        </div>
+        <div class="desc">ميزة التحديث تفحص مرة كل 20 ساعة ملفاً صغيراً (manifest.json) يذكر رقم آخر نسخة ووصفها ورابط الملف الجديد؛ إن وجدت نسخة أحدث يظهر شريط أخضر أعلى الصفحة بزر تحميل. يمكنك استبدال الرابط برابطك الخاص لتوزيع تحديثاتك بنفسك — الشرح الكامل وخطوات النشر داخل <b>مركز التحديث</b>.</div>
+        <button class="btn sm" id="btnOpenUpdCenter" style="margin-top:8px">فتح مركز التحديث</button>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn" id="btnCheckUpd">التحقق من التحديثات الآن</button>
+          <button class="btn primary" id="btnUpdGet" style="display:none">تحميل النسخة الجديدة</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" id="btnSaveSet" style="flex:1">حفظ الإعدادات</button>
+        <button class="btn" id="btnTestKey">اختبار Gemini</button>
+        <button class="btn" id="btnTestCf">اختبار CurseForge</button>
+        <button class="btn danger" id="btnDelSet">حذف المفاتيح</button>
+      </div>
+      <div id="setResult" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal guide (دليل الاستخدام المدمج) -->
+<div class="overlay" id="ovGuide">
+  <div class="modal" style="max-width:920px">
+    <div class="mhead">
+      <div class="mi"><h2>دليل الاستخدام — علاقات المودات</h2><div class="msub">شرح كامل بالعربية لكل ميزات الموقع — زر «تحميل PDF» يولد ملف PDF عربي جاهز مباشرة دون أي خطوات إضافية</div></div>
+      <button class="btn sm primary" id="btnGuidePdf" title="توليد ملف PDF عربي حقيقي وحفظه في التنزيلات مباشرة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        تحميل PDF
+      </button>
+      <button class="btn sm" id="btnPrintGuide" title="فتح نافذة الطباعة الخاصة بالمتصفح">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        طباعة
+      </button>
+      <button class="mclose" data-close="ovGuide">&#10005;</button>
+    </div>
+    <div class="mbody gwrap" id="guideBody">
+
+      <div class="gintro">
+        <span class="gbadge"><i></i> دليل الاستخدام الرسمي — النسخة 3.1.0</span>
+        <h1>دليل موقع <b>علاقات المودات</b><br>Minecraft Modpack Relations</h1>
+        <div class="gsub">شرح كامل بالعربية لكل ميزات الموقع: استعراض مودبات Modrinth و CurseForge، عرض التبعيات (Relations)، التصفية، التحميل، الترجمة بالذكاء الاصطناعي، وقسم تحديث الموقع — وكل ذلك مدمج في هذا الملف نفسه.</div>
+        <div class="gmeta">
+          <div class="gmcard"><div class="k">إصدار الموقع</div><div class="v">v3.1.0</div></div>
+          <div class="gmcard"><div class="k">تاريخ الإصدار</div><div class="v ar">ديسمبر 2026</div></div>
+          <div class="gmcard"><div class="k">الملفات المطلوبة</div><div class="v ar">ملف HTML واحد فقط</div></div>
+        </div>
+      </div>
+
+      <!-- 1 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 1</span>
+        <div class="gsec-title">ما هو موقع <b>علاقات المودات</b>؟</div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">هو موقع يعمل بملف HTML واحد داخل متصفحك مباشرة دون تثبيت أو خادم، يعرض لك <b>مودباتات ماين كرافت</b> (حزم المودات الجاهزة) من موقعي <b>Modrinth</b> و <b>CurseForge</b> معاً، ويعرض <b>التبعيات (Relations)</b> أي قائمة كل المودات داخل كل حزمة وعلاقة كل مود بها: هل هو مطلوب، اختياري، مدمج، أو غير متوافق. كما يشرح الحزم والمودات بالعربية عبر <b>ذكاء Google Gemini</b>، ويولد تقارير PDF عربية، ويسمح بتحميل الحزم وموداتها مباشرة.</div>
+      <div class="gbody-text">كل بياناتك الحساسة (مفاتيح الـ API والترجمات المحفوظة) تبقى في متصفحك فقط ولا تُرسل لأي طرف آخر، والطلبات تذهب من جهازك مباشرة إلى Modrinth و CurseForge و Gemini.</div>
+      <div class="gcard">
+        <h4><span class="n">1</span> كل شيء في ملف واحد</h4>
+        <p>ملف <b>minecraft-modpack-relations.html</b> هو الموقع والدليل ومركز التحديث معاً: افتحه بأي متصفح حديث (Chrome أو Edge أو Firefox) ويعمل فوراً، وقسما <b>دليل الاستخدام</b> و<b>التحديث</b> تفتحهما من الزرين أعلى الصفحة أو من روابط أسفلها. لا يحتاج أي ملف آخر ولا تثبيت.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 2</span>
+        <div class="gsec-title">البدء السريع: <b>الواجهة والبحث</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">عند فتح الموقع تظهر شبكة بطاقات لأشهر المودبات من Modrinth ومن قائمة CurseForge المختارة (حوالي 60 بطاقة عند التحميل الكامل). كل بطاقة تعرض أيقونة الحزمة وعدد التحميلات ونوع المحمّل (Loader) ونسخة ماين كرافت، وأربعة أزرار: <b>التبعيات</b> لعرض كل مودات الحزمة، <b>تحميل</b> لتنزيل أحدث ملف للحزمة مباشرة، <b>الوصف بالعربي</b> لشرح الحزمة بالذكاء الاصطناعي، و<b>الموقع</b> لفتح صفحة الحزمة الأصلية. وأعلى الصفحة ثلاثة أزرار: <b>دليل الاستخدام</b> (هذا القسم) و<b>التحديث</b> و<b>الإعدادات</b>.</div>
+      <div class="gcard">
+        <h4><span class="n">2</span> البحث في الحزم</h4>
+        <p>اكتب في خانة البحث أعلى الشبكة اسم أي حزمة — يبحث الموقع فوراً في <b>Modrinth</b> مباشرة، وفي <b>CurseForge الرسمي</b> بعد إضافة مفتاحه المجاني (القسم 7). النتائج تظهر أثناء الكتابة، ولتصفية النتائج حسب المصدر استخدم التبويبات الثلاثة أعلاها: الكل، Modrinth، CurseForge.</p>
+      </div>
+      <div class="gbody-text">زر <b>«تحميل المزيد من المودبات»</b> أسفل الشبكة يجلب دفعة جديدة من الحزم في كل ضغطة، فيمكنك تصفح مئات الحزم دون حد. وفي أسفل الصفحة يظهر رقم نسخة الموقع مع رابط <b>فحص وجود تحديث</b> ورابطي الدليل والتحديث.</div>
+
+      <!-- 3 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 3</span>
+        <div class="gsec-title">التصفية: <b>المحمّل والترتيب</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">أسفل شريط البحث تجد شريطي تصفية. الشريط الأول <b>المحمّل (Loader)</b> وهو البرنامج الذي يشغّل المودات داخل الحزمة، والشريط الثاني <b>الترتيب</b>:</div>
+      <div class="gchips">
+        <div class="gchip req"><div class="t">فورج Forge</div><div class="d">أقدم وأشهر محمّل — معظم الحزم الكبيرة (RLCraft و ATM وغيرها)</div></div>
+        <div class="gchip emb"><div class="t">فابريك Fabric</div><div class="d">خفيف وسريع — حزم الأداء مثل Fabulously Optimized</div></div>
+        <div class="gchip inc"><div class="t">نيو فورج NeoForge</div><div class="d">فرع حديث من Forge لحزم إصدارات 1.20.2 وما بعدها</div></div>
+        <div class="gchip opt"><div class="t">كويلت Quilt</div><div class="d">فرع من Fabric متوافق مع معظم موداته</div></div>
+      </div>
+      <div class="gbody-text">عند اختيار محمّل معين يعيد الموقع الجلب من Modrinth عبر واجهته الرسمية بنفس الفلتر، ومن CurseForge الرسمي عبر المفتاح، وتُصفّى القائمة المختارة محلياً أيضاً. الترتيب يتيح <b>«الأكثر تحميلاً»</b> أو <b>«الأحدث تحديثاً»</b>. إن ظهرت رسالة «لا توجد حزم في القائمة المحمّلة» اضغط زر تحميل المزيد — الصفحة الأولى لا تكفي لتغطية كل المحمّلات.</div>
+      <div class="gtip"><b>ملاحظة:</b> تصفية CurseForge الكاملة (كل الحزم بكل المحمّلات) تحتاج مفتاح CurseForge الرسمي المجاني — بدونه تعمل التصفية على Modrinth كاملاً وعلى القائمة المختارة فقط.</div>
+
+      <!-- 4 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 4</span>
+        <div class="gsec-title">عرض التبعيات <b>(Relations)</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">اضغط زر <b>التبعيات</b> في أي بطاقة لفتح نافذة الحزمة: فيها إحصائياتها ووصفها العربي وقائمة كل المودات داخل الإصدار المختار مع نوع علاقة كل مود. للحزم من Modrinth تظهر قائمة إصدارات الحزمة (Version Selector) — اختر إصداراً ونسخة ماين كرافت معينة لتعرض موداته بالضبط، لأن مودات الحزمة تختلف من إصدار لآخر.</div>
+      <div class="gchips">
+        <div class="gchip req"><div class="t">مطلوبة Required</div><div class="d">المود لا يعمل بدونها — إجبارية في كل الأحوال</div></div>
+        <div class="gchip opt"><div class="t">اختيارية Optional</div><div class="d">تضيف مزايا إن وُجدت، وتغني عنها إن غابت</div></div>
+        <div class="gchip emb"><div class="t">مدمجة Embedded</div><div class="d">نسخة منها محفوظة داخل الحزمة نفسها بالفعل</div></div>
+        <div class="gchip inc"><div class="t">غير متوافقة Incompatible</div><div class="d">تتعارض مع الحزمة وتكسر اللعبة — لا تثبتها</div></div>
+      </div>
+      <div class="gbody-text">لكل مود في القائمة ثلاثة أزرار: <b>شرح بالعربي</b> يترجم وصفه عبر Gemini، و<b>تحميل</b> ينزّل ملف المود مباشرة، و<b>تبعياته</b> تفتح نافذة ثانية تعرض علاقات ذلك المود هو الآخر (الأربعة أنواع) — وهكذا يمكن التعمق في سلسلة التبعيات كاملة. وزر <b>تحميل كل المودات (ZIP)</b> في أعلى القائمة يجمع كل ملفات المودات في ضغط واحد، انظر القسم 6.</div>
+
+      <!-- 5 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 5</span>
+        <div class="gsec-title">تحليل الروابط <b>ورفع ملفات الحزم</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">في أعلى الصفحة خانة <b>«تحليل الرابط»</b>: الصق أي رابط حزمة أو مود من Modrinth أو CurseForge (مثل modrinth.com/modpack/... أو curseforge.com/minecraft/modpacks/...) واضغط الزر ليجلب الموقع بياناتها كاملة ويعرض التبعيات. إن كان الرابط خاطئاً أو الحزمة غير موجودة سيخبرك الموقع برسالة واضحة مع بدائل للبحث بالاسم.</div>
+      <div class="gcard">
+        <h4><span class="n">3</span> رفع ملف الحزمة (zip أو mrpack)</h4>
+        <p>اسحب ملف الحزمة وأفلته في المربع المظلل — يقرأ الموقع <b>modrinth.index.json</b> لملفات mrpack أو <b>manifest.json</b> لملفات CurseForge zip، ويعرض قائمة موداتها كلها مع أزرار الترجمة والتحميل والتقرير. هذه الطريقة الوحيدة لعرض مودات حزم CurseForge لأن CurseForge لا ينشر قوائم مودات حزمه عبر أي واجهة مجانية؛ حمّل ملف الحزمة من مشغّل CurseForge ثم ارفعه هنا.</p>
+      </div>
+      <div class="gwarn"><b>لماذا يظهر أحياناً خطأ 404 لروابط CurseForge؟</b> الخدمة الوسيطة المجانية CFWidget لا تفهرس كل الحزم (خاصة الجديدة). الحل الدائم: أضف مفتاح CurseForge الرسمي المجاني من الإعدادات (القسم 7) ليتحقق الموقع من curseforge.com مباشرة — وعند وجود المفتاح يجرب الموقع صيغاً بديلة للرابط تلقائياً قبل أن يستسلم.</div>
+
+      <!-- 6 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 6</span>
+        <div class="gsec-title">ميزة التحميل: <b>أربع طرق</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">1</span> تحميل ملف الحزمة نفسه</h4>
+        <p>زر <b>تحميل</b> في أي بطاقة ينزّل أحدث ملف للحزمة فوراً (mrpack من Modrinth مباشرة). وفي نافذة حزمة CurseForge يوجد زر تحميل ملف الحزمة مع اختيار الإصدار — بدون مفتاح رسمي يفتح الزر صفحة الملف لتضغط زر Download الأحمر فيها، ومع المفتاح يصبح التحميل مباشراً.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">2</span> تحميل كل المودات كملف ZIP</h4>
+        <p>داخل نافذة أي حزمة اضغط <b>«تحميل كل المودات (ZIP)»</b>: يجمع الموقع روابط كل المودات ثم ينزّلها واحداً تلو الآخر ويضغطها في ملف ZIP واحد اسمه باسم الحزمة، مع شريط تقدّم يعرض العدد المتبقي. حزم Modrinth تعمل كاملة دون مفتاح، وحزم CurseForge المرفوعة كـ zip تحتاج المفتاح الرسمي لجلب روابطها. تنبيه: الحزم الضخمة (أكثر من 250 موداً) تستهلك وقتاً وذاكرة — سيسألك الموقع للتأكيد أولاً.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">3</span> تحميل مود مفرد</h4>
+        <p>زر <b>تحميل</b> بجانب أي مود في قائمة التبعيات ينزّل أحدث ملف لذلك المود وحده (jar) — مفيد عند إصلاح مود تالف أو إضافته لحزمة أخرى.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">4</span> تقارير PDF و TXT</h4>
+        <p>زر <b>«تحميل تقرير PDF عربي»</b> يولد تقريراً أنيقاً بالتبعيات مع الإحصائيات والشرح العربي المترجم، و<b>«تنزيل القائمة TXT»</b> يحفظ قائمة نصية بسيطة بمودات الحزمة وروابطها — كلاهما يعمل بعد فتح نافذة الحزمة، وينفع للمشاركة أو الحفظ للمقارنة. محرك PDF مدمج داخل الموقع نفسه ويعمل حتى <b>دون إنترنت</b>، والملف ينزل مباشرة إلى التنزيلات فوراً.</p>
+      </div>
+      <div class="gtip"><b>مهم:</b> ملف ZIP للمودات وحده لا يثبّت الحزمة — للتثبيت التلقائي حمّل أيضاً ملف الحزمة الأصلي (mrpack أو zip) وافتحه بمشغّل Modrinth أو CurseForge، فالمشغّل يقرأه ويستخدم المودات الموجودة في ZIP أو ينزّل ما ينقص.</div>
+
+      <!-- 7 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 7</span>
+        <div class="gsec-title">المفاتيح المجانية: <b>Gemini و CurseForge</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">افتح زر <b>الإعدادات</b> أعلى الصفحة (النقطة الملونة بجانبه تشير لوجود مفتاح Gemini: خضراء = موجود، حمراء = غير موجود). المفاتيح تُحفظ في متصفحك فقط وتبقى بعد التحديثات.</div>
+      <div class="gcard">
+        <h4><span class="n">1</span> مفتاح Gemini للترجمة العربية (دقيقة واحدة)</h4>
+        <p>افتح <b>aistudio.google.com/apikey</b> وسجّل بحساب Google، اضغط <b>Create API key</b> وانسخ المفتاح الذي يبدأ بـ AIzaSy ثم الصقه في الإعدادات واضغط «اختبار Gemini». الحصة المجانية تكفي لمئات الترجمات يومياً بموديل gemini-2.5-flash الافتراضي، ويمكن اختيار موديل آخر من القائمة. الترجمات تُحفظ في المتصفح فلا تتكرر التكلفة على النص نفسه.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">2</span> مفتاح CurseForge الرسمي (دقيقتان) — يفتح كل شيء</h4>
+        <p>افتح <b>console.curseforge.com</b> وسجّل بحساب CurseForge العادي المجاني، اقبل شروط المطورين ثم اضغط <b>Create API Key</b> وانسخ المفتاح الذي يبدأ بـ 2a10$ والصقه في الإعدادات واضغط «اختبار CurseForge». ماذا يفتح لك؟ تصفح أحدث مئات الحزم من curseforge.com مباشرة بدل القائمة المختارة، وبحث فوري كامل داخل CurseForge، وتصفية دقيقة بالمحمّل، وقراءة تفاصيل مودات حزم zip المرفوعة دفعة واحدة، وروابط تحميل مباشرة للملفات، وحل مشكلة 404 لروابط الحزم الجديدة نهائياً.</p>
+      </div>
+
+      <!-- 8 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 8</span>
+        <div class="gsec-title">قسم تحديث الموقع <b>— كيف يعمل؟</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gbody-text">الموقع يعرف رقم نسخته (ظاهر في مركز التحديث وأسفل الصفحة وفي الإعدادات) ويقارنه بملف تحديث صغير منشور على الإنترنت اسمه <b>manifest.json</b>. الفحص تلقائي مرة كل 20 ساعة، أو يدوياً من زر <b>«تحقق الآن»</b> في مركز التحديث أو من زر <b>«فحص وجود تحديث»</b> بأسفل الصفحة أو من الإعدادات. إن وُجدت نسخة أحدث يظهر شريط أخضر أعلى الصفحة فيه رقم النسخة وأبرز ما فيها وزر <b>تحميل التحديث</b> — يحمّل الملف الجديد بجهازك فتحذف القديم وتضع الجديد مكانه، وكل إعداداتك ومفاتيحك وترجماتك محفوظة في المتصفح وتبقى كما هي دون أي إعادة إعداد.</div>
+      <div class="gcard">
+        <h4><span class="n">1</span> مركز التحديث المدمج (زر «التحديث» أعلى الصفحة)</h4>
+        <p>يعرض نسختك المثبتة وأحدث نسخة متاحة جنباً إلى جنب، مع زر <b>تحقق الآن</b> وزر <b>تحميل النسخة الجديدة</b> عند توفر تحديث، وحقل «رابط ملف التحديث» لتغيير مصدر التحديث، وشرح خطوات التبديل. يفحص الموقع نفسه تلقائياً كل 20 ساعة فيعمل الشريط الأخضر دون فتح المركز أصلاً — المركز وسيلة يدوية إضافية للتحكم الكامل.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">2</span> رفع ملف التحديث وتطبيقه مباشرة (الطريقة الأسرع)</h4>
+        <p>إن حصلت على ملف html لنسخة أحدث من أي مصدر — تنزيل مباشر أو ملف أرسله لك صديق — افتح <b>مركز التحديث</b> واضغط <b>«رفع ملف التحديث وتطبيقه»</b> واختر الملف: يفحصه الموقع ويتأكد من رقم نسخته، ثم يشغّل النسخة الجديدة <b>فوراً في نفس التبويب</b> ويظهر أعلاها شريط أخضر بزر <b>«حفظ الملف الجديد»</b> — بضغطة واحدة ينزلك الملف الجديد جاهزاً، ضعه مكان الملف القديم وانتهى التحديث. هذه الطريقة لا تحتاج إنترنت أصلاً وتعمل مع أي نسخة مهما كان مصدرها، ومفاتيحك وإعداداتك وترجماتك في المتصفح لا تتأثر إطلاقاً.</p>
+      </div>
+      <div class="gcard">
+        <h4><span class="n">3</span> انشر تحديثاتك بنفسك (اختياري للمتقدمين)</h4>
+        <p>إن عدّلت الموقع وتريد توزيع نسختك على آخرين: ارفع ملف html الجديد على أي استضافة مجانية (مثل GitHub Pages)، ثم ارفع ملف manifest.json يشير إليه، وضع رابط ملف التحديث في حقل «رابط ملف التحديث» داخل مركز التحديث أو الإعدادات. هذا شكل الملف:</p>
+      </div>
+      <div class="gcodebox"><span class="lbl" style="display:block;direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;color:var(--faint);margin-bottom:7px">مثال: ملف manifest.json جاهز للرفع</span>{
+  "version": "3.1.0",
+  "publishedAt": "2027-01-15",
+  "notes": [
+    "أضفنا فلتر الإصدارات",
+    "إصلاح مشكلة الترجمة"
+  ],
+  "fileUrl": "https://example.com/minecraft-modpack-relations.html"
+}</div>
+      <div class="gbody-text">عند تغيير رقم <b>version</b> في الملف إلى رقم أعلى من نسخة أي زائر، سيظهر له شريط التحديث تلقائياً ويستطيع التحميل بضغطة. وإن أردت فقط تلقّي تحديثات الموقع الرسمي لا تغيّر شيئاً — الرابط الافتراضي مضبوط مسبقاً على مصدر التحديث الرسمي.</div>
+
+      <!-- 9 -->
+      <div class="gsec">
+        <span class="gsec-tag">القسم 9</span>
+        <div class="gsec-title">حل المشاكل <b>الشائعة</b></div>
+        <div class="gdivider"></div>
+      </div>
+      <div class="gcard"><h4><span class="n">1</span> البطاقات لا تظهر أو الموقع يبدو فارغاً</h4><p>البيانات تأتي من الإنترنت — تحقق من اتصالك وأعد تحميل الصفحة. إن كانت مكتبة الضغط أو الخطوط لم تُحمّل (اتصال ضعيف) اطلب منك الموقع إعادة المحاولة.</p></div>
+      <div class="gcard"><h4><span class="n">2</span> خطأ 404 أو «غير مفهرس» عند لصق رابط CurseForge</h4><p>أضف مفتاح CurseForge الرسمي المجاني من الإعدادات (القسم 7) — هذا يحل المشكلة نهائياً. بدون مفتاح جرب مرة أخرى بعد دقيقة أو ارفع ملف الحزمة zip مباشرة.</p></div>
+      <div class="gcard"><h4><span class="n">3</span> فشل تحميل بعض المودات في ZIP</h4><p>العدد الفاشل يظهر في الرسالة النهائية — أعد المحاولة فروابط Modrinth مؤقتة أحياناً، وتأكد من وجود مساحة كافية بالذاكرة للحزم العملاقة.</p></div>
+      <div class="gcard"><h4><span class="n">4</span> «تعذر التحقق من التحديثات»</h4><p>تحقق من الاتصال، وإن كنت وضعت رابطاً مخصصاً لملف التحديث تأكد أنه يعمل ويُرجع JSON صالح. لا يؤثر هذا الخطأ على أي ميزة أخرى.</p></div>
+      <div class="gcard"><h4><span class="n">5</span> تجاوزت حد الطلبات (429)</h4><p>الخدمات المجانية تحد من عدد الطلبات بالدقيقة — انتظر دقيقة واحدة ثم أعد المحاولة، أو أضف مفتاح CurseForge الرسمي لتجاوز حد الخدمة الوسيطة بالكامل.</p></div>
+      <div class="gcard"><h4><span class="n">6</span> كيف أثبّت الحزمة بعد تحميلها؟</h4><p>ملف <b>mrpack</b> يُفتح بمشغّل Modrinth App ويثبّت كل المودات تلقائياً، وملف <b>zip</b> الخاص بحزم CurseForge يُفتح من مشغّل CurseForge أو يُسحب إلى نافذته. أما ملف ZIP للمودات الذي يولده الموقع فهو نسخة احتياطية للاستخدام اليدوي: انسخ ملفات jar إلى مجلد mods داخل مجلد اللعبة، أو استخدمه لاستعادة مود تالف بسرعة دون إعادة تحميل الحزمة كاملة.</p></div>
+      <div class="gcard"><h4><span class="n">7</span> هل مفاتيحي وإعداداتي آمنة؟</h4><p>نعم — كل شيء يُحفظ محلياً في متصفحك فقط (localStorage): مفتاحا Gemini و CurseForge، والترجمات، ورابط التحديث. الموقع ملف ثابت بلا خادم ولا قواعد بيانات، ولا تمر مفاتيحك على أي طرف آخر — تُرسل من متصفحك مباشرة إلى Google و CurseForge عند الاستخدام فقط. حذف بيانات الموقع من المتصفح يمحو كل شيء نهائياً.</p></div>
+      <div class="gcard"><h4><span class="n">8</span> زر PDF يظهر رسالة خطأ أو لا ينزل ملفاً</h4><p>محرك PDF مدمج داخل الملف نفسه منذ النسخة v3.1.0 ويعمل <b>حتى دون إنترنت</b> دون أي مكتبة خارجية. إن ظهرت رسالة خطأ أعد المحاولة مرة أخرى (قد تكون ذاكرة الجهاز ممتلئة مؤقتاً)، واغلق نافذة الحزمة أولاً إن فشلت أكثر من مرة، وتأكد من وجود مساحة تخزين كافية في الجهاز لاستقبال الملف. أما زر «طباعة» فيفتح نافذة طباعة المتصفح نفسها — اختر فيها «حفظ كـ PDF» إن أردت طريقة المتصفح التقليدية.</p></div>
+
+      <div class="gend">
+        <h3>استمتع باستكشاف <b>مودباتك القادمة</b></h3>
+        <p>ابدأ التصفح فوراً، ولأي استفسار ارجع إلى القسم المقابل في هذا الدليل. الموقع أداة مجانية غير تابعة لـ Mojang أو Microsoft أو Overwolf — النسخة v3.1.0 · ديسمبر 2026</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal update center (قسم التحديث المدمج) -->
+<div class="overlay" id="ovUpdate">
+  <div class="modal" style="max-width:640px">
+    <div class="mhead">
+      <div class="mi"><h2>مركز تحديث الموقع</h2><div class="msub">يفحص ويحمّل آخر نسخة من الموقع بضغطة واحدة — مفاتيحك وإعداداتك وترجماتك تبقى محفوظة في المتصفح</div></div>
+      <button class="mclose" data-close="ovUpdate">&#10005;</button>
+    </div>
+    <div class="mbody">
+      <div class="uc-verrow">
+        <div class="uc-verbox me">
+          <div class="lbl">نسختك المثبتة حالياً</div>
+          <div class="val" id="ucVerInst">—</div>
+        </div>
+        <div class="uc-verbox">
+          <div class="lbl">أحدث نسخة متاحة</div>
+          <div class="val" id="ucVerLatest">—</div>
+        </div>
+      </div>
+      <div class="uc-status" id="ucStatus">اضغط «تحقق الآن» لفحص وجود نسخة أحدث من الموقع.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="btnUcCheck">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 3"/><path d="M21 3v6h-6"/></svg>
+          تحقق الآن
+        </button>
+        <button class="btn primary" id="btnUcDl" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          تحميل النسخة الجديدة
+        </button>
+      </div>
+      <div class="setrow" style="margin-top:18px;border-top:1px solid var(--border);padding-top:16px">
+        <label>رفع ملف تحديث من جهازك وتطبيقه مباشرة</label>
+        <div class="desc">إن حصلت على ملف html لنسخة أحدث من أي مصدر (تنزيل مباشر، ملف أرسله لك شخص، ذاكرة USB)، ارفعه هنا: يتحقق الموقع من رقم نسخته، ثم يشغّل النسخة الجديدة فوراً داخل هذه الصفحة ويظهر أعلاها شريط أخضر بزر «حفظ الملف الجديد» — بضغطة واحدة يصبح التحديث دائماً على جهازك.</div>
+        <input type="file" id="ucFile" accept=".html,.htm,text/html" style="display:none">
+        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+          <button class="btn" id="btnUcUpload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            رفع ملف التحديث وتطبيقه
+          </button>
+          <button class="btn primary" id="btnApplyUpdateFile" style="display:none">تطبيق النسخة المرفوعة الآن</button>
+        </div>
+        <div id="ucFileStatus" style="margin-top:10px"></div>
+      </div>
+      <div class="setrow" style="margin-top:18px;border-top:1px solid var(--border);padding-top:16px">
+        <label>رابط ملف التحديث (manifest.json)</label>
+        <input type="text" id="ucUrl" placeholder="اتركه فارغاً لاستخدام الرابط الافتراضي" spellcheck="false" autocomplete="off" style="width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;color:var(--text);padding:11px 14px;font-size:13px;outline:none;direction:ltr;text-align:left">
+        <div class="desc">يمكنك وضع رابطك الخاص إن كنت تستضيف تحديثاتك بنفسك (مثل رابط raw من GitHub Gist). هذا الحقل نفسه الموجود في الإعدادات — تغييره في مكان واحد يكفي.</div>
+      </div>
+      <details class="guide">
+        <summary>كيف تعمل ميزة تحديث الموقع؟ (خطوات الاستخدام)</summary>
+        <ol>
+          <li>افتح زر <b>التحديث</b> أعلى الصفحة واضغط <b>تحقق الآن</b> — يقرأ الموقع رقم نسختك ويقارنه بأحدث نسخة منشورة في ملف manifest.json.</li>
+          <li>إن وُجد تحديث اضغط <b>تحميل النسخة الجديدة</b> — يُحفظ ملف html جديد في جهازك باسمه ورقم نسخته.</li>
+          <li><b>الطريقة الأسرع — الرفع المباشر:</b> بدل فتح الملف الجديد يدوياً، اضغط <b>«رفع ملف التحديث وتطبيقه»</b> واختر الملف — يعمل الموقع فوراً بالنسخة الجديدة ويظهر شريط أخضر بزر <b>«حفظ الملف الجديد»</b>، اضغطه ثم ضع الملف المحمّل مكان القديم.</li>
+          <li>احذف الملف القديم وضع الملف الجديد مكانه — مفاتيحك (Gemini و CurseForge) والترجمات المحفوظة كلها في المتصفح وتبقى كما هي دون إعادة إعداد.</li>
+          <li>الموقع يفحص التحديث تلقائياً مرة كل 20 ساعة ويعرض شريطاً أخضر أعلى الصفحة عند وجود نسخة أحدث — مركز التحديث وسيلة يدوية إضافية للتحكم الكامل.</li>
+          <li>إن ظهر خطأ «تعذر التحقق» تحقق من اتصال الإنترنت وصحة رابط manifest.json في الحقل أعلاه — أو استخدم الرفع المباشر فهو لا يحتاج اتصالاً أصلاً.</li>
+        </ol>
+      </details>
+      <details class="guide" style="margin-top:10px">
+        <summary>كيف أنشر تحديثاً بنفسي؟ (للمتقدمين)</summary>
+        <ol>
+          <li>عدّل الموقع كما تريد ثم ارفع نسخة html الجديدة على أي استضافة مجانية (GitHub Pages مثلاً).</li>
+          <li>أنشئ ملفاً باسم manifest.json يشير إلى الملف الجديد (انظر المثال أسفل القائمة).</li>
+          <li>ارفع manifest.json وضع رابطه المباشر (raw) في حقل «رابط ملف التحديث» أعلاه — يُحفظ تلقائياً.</li>
+          <li>كل من يفتح الموقع سيرى شريط التحديث تلقائياً ويستطيع تحميل النسخة الجديدة بضغطة.</li>
+        </ol>
+        <div style="margin:0 30px 14px;background:#0b1020;border:1px solid var(--border);border-radius:8px;padding:10px 12px;direction:ltr;text-align:left;font-family:monospace;font-size:11.5px;color:#93a4bd;overflow-x:auto">{"version":"3.1.0","publishedAt":"2027-01-01","notes":["وصف التحديث"],"fileUrl":"https://example.com/minecraft-modpack-relations.html"}</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<footer>
+  <b>علاقات المودات</b> — أداة مجانية لعرض مودباتات ماين كرافت وتبعياتها<br>
+  البيانات من <b>Modrinth API</b> و <b>CurseForge الرسمي API</b> (بمفتاحك المجاني) + خدمة <b>CFWidget</b> — الترجمة عبر <b>Google Gemini</b> — تصفية حسب المحمل (Forge / Fabric / NeoForge / Quilt) + تقارير <b>PDF عربية</b> للتبعيات — ملف واحد يعمل في المتصفح مباشرة<br>
+  غير تابع لـ Mojang أو Microsoft أو Overwolf. قائمة مودات حزم CurseForge تُقرأ من ملف الحزمة (zip) لأن CurseForge لا ينشرها عبر الـ API.<br>
+  النسخة <b id="ftVer" style="direction:ltr;display:inline-block">—</b> · <a href="#" id="ftCheckUpd">فحص وجود تحديث</a> · <a href="#" id="ftGuide">دليل الاستخدام</a> · قسم <a href="#" id="ftUpdate">التحديث</a> — الموقع والدليل ومركز التحديث كلها في ملف HTML واحد
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+/* مصدر الصفحة الأصلي — يُلتقط قبل أي تعديل، ويُستخدم لحفظ النسخة المطبّقة عبر ميزة التحديث */
+const PAGE_SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+/* ============ أدوات عامة ============ */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stripHtml=s=>{const d=document.createElement('div');d.innerHTML=String(s??'');return (d.textContent||'').replace(/\s+/g,' ').trim();};
+function fmtNum(n){
+  n=Number(n)||0;
+  if(n>=1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'')+' مليار';
+  if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'')+' مليون';
+  if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'')+' ألف';
+  return String(n);
+}
+function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return h.toString(36)+'_'+s.length;}
+function toast(msg,type='info',ms=4200){
+  const t=document.createElement('div');t.className='toast '+type;t.innerHTML=msg;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400);},ms);
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function pool(items,n,fn,progress){ // تشغيل متزامن محدود
+  let done=0,i=0;const results=new Array(items.length);
+  const workers=Array.from({length:Math.min(n,items.length)},async()=>{
+    while(i<items.length){
+      const idx=i++;
+      try{results[idx]=await fn(items[idx],idx);}catch(e){results[idx]={__err:e};}
+      done++;if(progress)progress(done,items.length);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+function fallbackIcon(name,size){
+  const letter=esc((name||'?').replace(/[^A-Za-z0-9\u0600-\u06FF]/g,'').charAt(0).toUpperCase()||'?');
+  return `<div class="cicon nopic" style="width:${size}px;height:${size}px">${letter}</div>`;
+}
+
+/* ============ التخزين المحلي ============ */
+const LS={
+  get(k,d){try{const v=localStorage.getItem('mcrel_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem('mcrel_'+k,JSON.stringify(v));}catch(e){
+    // امتلأت الذاكرة: نظف الكاش القديم وأعد المحاولة
+    try{['tr_cache','cf_cache','mr_cache'].forEach(x=>localStorage.removeItem('mcrel_'+x));
+      localStorage.setItem('mcrel_'+k,JSON.stringify(v));}catch(e2){}
+  }},
+  del(k){try{localStorage.removeItem('mcrel_'+k);}catch(e){}},
+};
+let SETTINGS=LS.get('settings',{key:'',model:'gemini-2.5-flash',cfKey:'',manifestUrl:''});
+function saveSettings(){LS.set('settings',SETTINGS);updateKeyDot();updateCfBanner();}
+function updateKeyDot(){$('#keyDot').classList.toggle('on',!!SETTINGS.key);}
+function updateCfBanner(){
+  const b=$('#cfBanner');
+  if(b)b.style.display=SETTINGS.cfKey?'none':'';
+}
+function getCached(mapKey,key,ttl){
+  const m=LS.get(mapKey,{});const e=m[key];
+  if(e&&Date.now()-e.t<ttl)return e.v;
+  return null;
+}
+function setCached(mapKey,key,v,maxEntries=250){
+  const m=LS.get(mapKey,{});
+  m[key]={t:Date.now(),v};
+  const ks=Object.keys(m);
+  if(ks.length>maxEntries){ks.sort((a,b)=>m[a].t-m[b].t);for(const k of ks.slice(0,ks.length-maxEntries))delete m[k];}
+  LS.set(mapKey,m);
+}
+
+/* ============ نظام تحديث الموقع ============ */
+const APP_VERSION='3.1.0';
+const DEFAULT_MANIFEST_URL='https://modpack-relations-lr07.zai-ai.site/updates/manifest.json';
+function compareSemver(a,b){
+  const pa=String(a||'0').split(/[.\-]/).map(x=>parseInt(x,10)||0);
+  const pb=String(b||'0').split(/[.\-]/).map(x=>parseInt(x,10)||0);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){
+    const d=(pa[i]||0)-(pb[i]||0);
+    if(d)return d>0?1:-1;
+  }
+  return 0;
+}
+async function textFetch(url,timeout=20000){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),timeout);
+  try{
+    const r=await fetch(url,{signal:ctl.signal});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return await r.text();
+  }finally{clearTimeout(t);}
+}
+/* يجلب محتوى التحديث مباشرة أولاً ثم عبر وسطاء CORS عند الحاجة (لميزة التحديث فقط) */
+async function fetchViaProxies(url,asJson=true,timeout=20000){
+  const ways=[
+    u=>u,
+    u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+    u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+    u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
+  ];
+  let err=null;
+  for(const w of ways){
+    try{
+      const txt=(await textFetch(w(url),timeout)||'').trim();
+      if(txt&&txt.length>2)return asJson?JSON.parse(txt):txt;
+    }catch(e){err=e;}
+  }
+  throw err||new Error('فشل الاتصال بمصدر التحديث');
+}
+async function getManifest(){
+  const url=((SETTINGS.manifestUrl||'').trim())||DEFAULT_MANIFEST_URL;
+  if(!url||!/^https?:\/\//i.test(url))throw new Error('رابط ملف التحديث (manifest.json) غير مضبوط بعد — أدخل رابطاً في حقل التحديثات');
+  return await fetchViaProxies(url,true);
+}
+function showUpdBanner(m){
+  const b=$('#updBanner');if(!b)return;
+  $('#updVer').textContent='v'+m.version;
+  $('#updNotes').textContent=(m.notes&&m.notes.length)?' — '+m.notes.slice(0,2).join(' · '):'';
+  b.style.display='block';
+}
+function renderUpdStatus(m){
+  renderUpdateCenter(m);
+  const el=$('#updStatus');if(!el)return;
+  const g=$('#btnUpdGet');if(g)g.style.display='none';
+  if(!m){el.textContent='لم يتم الفحص بعد — اضغط «التحقق من التحديثات الآن».';return;}
+  if(compareSemver(m.version,APP_VERSION)>0){
+    el.innerHTML=`يوجد تحديث جديد: النسخة <b style="direction:ltr;display:inline-block">${esc(m.version)}</b>${m.publishedAt?' (نُشرت '+esc(m.publishedAt)+')':''}${(m.notes&&m.notes.length)?'<br>'+m.notes.map(n=>'• '+esc(n)).join('<br>'):''}`;
+    if(g)g.style.display='';
+    showUpdBanner(m);
+  }else{
+    const t=LS.get('lastUpdateCheck',0);
+    el.innerHTML=`أنت تستخدم أحدث نسخة (<b style="direction:ltr;display:inline-block">${esc(APP_VERSION)}</b>)${t?' — آخر فحص: '+esc(new Date(t).toLocaleString('ar-EG')):''}`;
+  }
+}
+async function checkForUpdates(manual=false){
+  try{
+    const m=await getManifest();
+    if(!m||!m.version)throw new Error('ملف التحديث لا يحتوي رقم نسخة صالح');
+    LS.set('latestManifest',m);LS.set('lastUpdateCheck',Date.now());
+    renderUpdStatus(m);
+    if(manual&&compareSemver(m.version,APP_VERSION)<=0)toast('أنت تستخدم أحدث نسخة حالياً ('+APP_VERSION+')','success');
+    return m;
+  }catch(e){
+    const st=$('#ucStatus');
+    if(st){st.className='uc-status bad';st.textContent='تعذر التحقق من التحديثات: '+(e.message||'لا يوجد اتصال')+' — تأكد من اتصال الإنترنت وصحة رابط manifest.json.';}
+    if(manual)toast('تعذر التحقق من التحديثات: '+esc(e.message||'لا يوجد اتصال'),'error',6000);
+    return null;
+  }
+}
+async function downloadUpdate(m){
+  if(!m)m=LS.get('latestManifest',null);
+  if(!m){toast('لا توجد معلومات تحديث — اضغط «التحقق من التحديثات» أولاً','info');return;}
+  if(!m.fileUrl){toast('ملف التحديث لا يذكر رابط النسخة الجديدة (fileUrl)','error');return;}
+  toast('جاري تحميل النسخة '+esc(m.version)+'… لحظات ويصلك الملف','info',6000);
+  try{
+    const html=await fetchViaProxies(m.fileUrl,false,60000);
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='minecraft-modpack-relations-v'+String(m.version).replace(/[^\w.-]/g,'')+'.html';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},8000);
+    toast('<b>تم تحميل النسخة '+esc(m.version)+'!</b><br>احذف الملف القديم وافتح الملف الجديد مكانه — مفاتيحك وترجماتك محفوظة في المتصفح وتبقى كما هي','success',14000);
+  }catch(e){toast('فشل تحميل التحديث: '+esc(e.message||'خطأ غير معروف'),'error',7000);}
+}
+
+/* ===== رفع ملف تحديث من الجهاز وتطبيقه مباشرة داخل الصفحة ===== */
+let pendingUpdateFile={text:'',version:''};
+async function handleUpdateFile(file){
+  const st=$('#ucFileStatus'),bA=$('#btnApplyUpdateFile');
+  if(!st)return;
+  if(!file){st.innerHTML='';bA.style.display='none';return;}
+  if(!/\.html?$/i.test(file.name)&&file.type!=='text/html'){st.innerHTML='<div class="toast error" style="position:static">الملف المرفوع ليس ملف HTML — اختر ملف موقع بامتداد html</div>';bA.style.display='none';return;}
+  if(file.size>15*1024*1024){st.innerHTML='<div class="toast error" style="position:static">الملف كبير جداً (أكثر من 15 ميغابايت) — ملف الموقع عادة أقل من ميغابايت واحد</div>';bA.style.display='none';return;}
+  st.innerHTML='<div class="toast info" style="position:static">جاري فحص الملف…</div>';
+  let txt='';
+  try{txt=await file.text();}
+  catch(e){st.innerHTML='<div class="toast error" style="position:static">تعذر قراءة الملف: '+esc(e.message||'')+'</div>';bA.style.display='none';return;}
+  const mv=txt.match(/APP_VERSION\s*=\s*['"]([0-9][0-9.]*)['"]/);
+  const isApp=/modpack-relations|علاقات المودات/i.test(txt)&&/<script[\s>]/i.test(txt)&&/<style[\s>]/i.test(txt);
+  if(!txt||txt.length<3000||!isApp||!mv){
+    st.innerHTML='<div class="toast error" style="position:static"><b>هذا الملف ليس ملف تحديث صالحاً لموقع «علاقات المودات»</b><br>تأكد أن الملف المرفوع هو نسخة html من هذا الموقع نفسه (يحتوي رقم النسخة APP_VERSION داخله).</div>';
+    bA.style.display='none';pendingUpdateFile={text:'',version:''};
+    toast('ملف غير صالح — هذا ليس ملف تحديث للموقع','error');return;
+  }
+  const nv=mv[1],cmp=compareSemver(nv,APP_VERSION);
+  pendingUpdateFile={text:txt,version:nv};
+  bA.style.display='';
+  if(cmp>0){
+    st.innerHTML='<div class="toast success" style="position:static"><b>ملف تحديث صالح — النسخة <span style="direction:ltr;display:inline-block">v'+esc(nv)+'</span></b> (نسختك الحالية <span style="direction:ltr;display:inline-block">v'+APP_VERSION+'</span>).<br>اضغط «تطبيق النسخة المرفوعة الآن» ليعمل الموقع فوراً بالنسخة الجديدة، ثم احفظها من الشريط الأخضر.</div>';
+  }else if(cmp===0){
+    st.innerHTML='<div class="toast info" style="position:static">الملف المرفوع هو نسختك الحالية نفسها (v'+APP_VERSION+') — لا حاجة للتطبيق، لكن يمكنك إعادة التطبيق بالزر إن أردت.</div>';
+  }else{
+    st.innerHTML='<div class="toast error" style="position:static"><b>تنبيه:</b> النسخة المرفوعة (v'+esc(nv)+') أقدم من نسختك الحالية (v'+APP_VERSION+') — التطبيق سيرجعك لنسخة أقدم. إن كنت متأكداً اضغط زر التطبيق.</div>';
+  }
+}
+function applyUpdateFileNow(){
+  if(!pendingUpdateFile.text){toast('اختر ملف التحديث أولاً','info');return;}
+  const ver=pendingUpdateFile.version;
+  if(!confirm('سيتم الآن تشغيل النسخة v'+ver+' داخل هذا التبويب فوراً، ثم يظهر شريط أعلى الصفحة لحفظ الملف الجديد على جهازك.\n\nهل تريد المتابعة؟'))return;
+  try{
+    sessionStorage.setItem('mrLiveUpdate','1');
+    sessionStorage.setItem('mrLiveVer',ver);
+    /* تنقل حقيقي إلى النسخة الجديدة داخل نفس التبويب: سياق JavaScript كامل من جديد،
+       والمفاتيح والإعدادات تبقى لأن رابط blob يرث أصل الصفحة الحالية.
+       رقم النسخة يُمرر أيضاً في الهاش لأن sessionStorage قد يكون محظوراً في صفحات blob */
+    const url=URL.createObjectURL(new Blob([pendingUpdateFile.text],{type:'text/html;charset=utf-8'}))+'#applied-v'+encodeURIComponent(ver);
+    location.href=url;
+    setTimeout(()=>{
+      /* إن منع المتصفح التنقل ما زلنا هنا — أبلغ بخطوة يدوية بديلة */
+      if(location.protocol!=='blob:'){
+        try{sessionStorage.removeItem('mrLiveUpdate');}catch(e){}
+        toast('لم يستطع المتصفح تشغيل النسخة الجديدة مباشرة — افتح الملف الذي رفعته بنفسك (انقر عليه مرتين) ويعمل فوراً، ثم احفظه من شريط التحديث','info',12000);
+      }
+    },1500);
+  }catch(e){
+    try{sessionStorage.removeItem('mrLiveUpdate');}catch(e2){}
+    toast('فشل تطبيق التحديث: '+esc(e.message||'خطأ غير معروف')+' — جرّب فتح الملف الجديد يدوياً بدلاً من ذلك','error',9000);
+  }
+}
+function showLiveSaveBanner(ver){
+  const old=$('#liveSaveBanner');if(old)old.remove();
+  const b=document.createElement('div');
+  b.id='liveSaveBanner';
+  b.style.cssText='position:sticky;top:0;z-index:300;background:linear-gradient(90deg,#064e3b,#059669);color:#fff;padding:13px 20px;font-size:13.5px;font-weight:600;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 26px rgba(16,185,129,.45)';
+  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6ee7b7" stroke-width="2.4" style="flex-shrink:0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>'+
+    '<span>تم تطبيق التحديث بنجاح — النسخة <b style="direction:ltr;display:inline-block">v'+esc(ver)+'</b> تعمل الآن داخل المتصفح. اضغط «حفظ الملف الجديد» ثم ضع الملف المحمّل مكان القديم لتصبح النسخة دائمة على جهازك.</span>'+
+    '<span style="margin-inline-start:auto;display:flex;gap:8px"><button id="btnSaveLive" style="background:#fff;color:#064e3b;border:none;border-radius:9px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">حفظ الملف الجديد</button><button id="btnHideLive" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit">إخفاء</button></span>';
+  document.body.insertBefore(b,document.body.firstChild);
+  $('#btnSaveLive').addEventListener('click',saveLiveFile);
+  $('#btnHideLive').addEventListener('click',()=>b.remove());
+}
+function saveLiveFile(){
+  try{
+    const blob=new Blob([PAGE_SOURCE],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='minecraft-modpack-relations-v'+APP_VERSION+'.html';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},8000);
+    try{sessionStorage.removeItem('mrLiveUpdate');}catch(e){}
+    toast('<b>تم تنزيل الملف الجديد!</b><br>احذف الملف القديم وضع هذا الملف مكانه — مفاتيحك وإعداداتك وترجماتك محفوظة في المتصفح وتبقى كما هي','success',14000);
+  }catch(e){toast('فشل حفظ الملف: '+esc(e.message||''),'error',7000);}
+}
+
+/* ============ واجهات الـ API ============ */
+async function jfetch(url,opts={},timeout=25000){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),timeout);
+  try{
+    const r=await fetch(url,{...opts,signal:ctl.signal});
+    const body=await r.text();
+    let j=null;try{j=JSON.parse(body);}catch(e){}
+    if(!r.ok){
+      const msg=(j&&(j.error||j.errorMessage||j.description||j.message))||('HTTP '+r.status);
+      const err=new Error(msg);err.status=r.status;throw err;
+    }
+    return j;
+  }finally{clearTimeout(t);}
+}
+/* --- Modrinth --- */
+const MR_LOADERS=['fabric','forge','quilt','neoforge','liteloader','rift'];
+async function mrSearch(q='',limit=40,offset=0){
+  const facets=[[`project_type:modpack`]];
+  if(state.loader&&state.loader!=='any')facets.push([`categories:${state.loader}`]);
+  const index=state.sort==='updated'?'updated':'downloads';
+  let u=`https://api.modrinth.com/v2/search?limit=${limit}&offset=${offset}&index=${index}&facets=${encodeURIComponent(JSON.stringify(facets))}`;
+  if(q.trim())u+=`&query=${encodeURIComponent(q.trim())}`;
+  return await jfetch(u);
+}
+async function mrProject(ref){const p=await jfetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(ref)}`);if(!p.project_id)p.project_id=p.id;return p;}
+async function mrVersions(id){return await jfetch(`https://api.modrinth.com/v2/project/${id}/version`);}
+async function mrProjectsByIds(ids){
+  if(!ids.length)return[];
+  const arr=await jfetch(`https://api.modrinth.com/v2/projects?ids=${encodeURIComponent(JSON.stringify(ids))}`);
+  arr.forEach(p=>{if(!p.project_id)p.project_id=p.id;});
+  return arr;
+}
+/* --- CurseForge عبر CFWidget (متوافق مع CORS ومفتوح) --- */
+async function cfw(path,depth=0){
+  const ck='cfw:'+path;
+  const c=getCached('cf_cache',ck,24*3600e3);if(c)return c;
+  const url=`https://api.cfwidget.com/${path}`;
+  let r;
+  try{r=await fetch(url);}catch(e){throw new Error('تعذر الاتصال بخدمة CurseForge');}
+  if(r.status===404)throw new Error('غير مفهرس في خدمة CFWidget الوسيطة (404) — أضف مفتاح CurseForge الرسمي المجاني من الإعدادات لقراءة الحزمة مباشرة من curseforge.com');
+  if(r.status===429){
+    if(depth<2){await sleep(5000+depth*3000);return await cfw(path,depth+1);}
+    throw new Error('تجاوزت حد الطلبات لخدمة CurseForge، انتظر دقيقة ثم أعد المحاولة');
+  }
+  let j=null;try{j=await r.json();}catch(e){}
+  if(r.status===202||(j&&j.message&&/queue|work/i.test(j.message))){
+    if(depth<4){await sleep(2500+depth*2000);return await cfw(path,depth+1);}
+    throw new Error('المشروع في قائمة معالجة CurseForge حالياً، جرب بعد دقائق');
+  }
+  if(!r.ok||!j||!j.title){
+    if(depth<2&&(r.status>=500||!j)){await sleep(2000);return await cfw(path,depth+1);}
+    throw new Error(j&&j.error?j.error:'تعذر جلب البيانات من CurseForge');
+  }
+  const v={
+    id:j.id,title:j.title,summary:j.summary||'',
+    description:stripHtml(j.description||'').slice(0,3000),
+    downloads:j.downloads||{},
+    urls:j.urls||{},
+    thumb:j.thumbnail||'',
+    versions:j.versions||[],
+    authors:(j.authors||j.members||[]).map(a=>({username:a.username,url:a.url})),
+    files:normalizeCfFiles(j.files),
+  };
+  setCached('cf_cache',ck,v,400);
+  return v;
+}
+function normalizeCfFiles(f){
+  if(Array.isArray(f))return f;
+  if(f&&typeof f==='object'){
+    const out=[];
+    for(const k of['release','beta','alpha'])if(Array.isArray(f[k]))out.push(...f[k]);
+    return out;
+  }
+  return[];
+}
+function cfLatestFile(files){
+  if(!files||!files.length)return null;
+  const rel=files.filter(f=>f.type==='release');
+  return (rel[0]||files[0])||null;
+}
+function cfPackUrl(w){return (w&&w.urls&&w.urls.curseforge)||'';}
+function cfModUrl(slugOrUrl){
+  if(slugOrUrl&&/^https?:/.test(slugOrUrl))return slugOrUrl;
+  return `https://www.curseforge.com/minecraft/mc-mods/${slugOrUrl}`;
+}
+
+/* --- CurseForge API الرسمي (مفتاح مجاني من console.curseforge.com — محاولة مباشرة أولاً، وعند حجب CORS يمر الطلب تلقائياً عبر وسيط آمن يرسل المفتاح كما هو) --- */
+const CF_BASE='https://api.curseforge.com/v1/';
+const CF_PROXY='https://corsproxy.io/?url=';
+async function cfApi(path,params={},extra={}){
+  if(!SETTINGS.cfKey)throw{noKey:true,message:'أدخل مفتاح CurseForge API المجاني من الإعدادات لفتح التصفح الكامل'};
+  const q=new URLSearchParams(params).toString();
+  const url=CF_BASE+path+(q?'?'+q:'');
+  const opt={headers:{'x-api-key':SETTINGS.cfKey,'Accept':'application/json'},...extra};
+  try{return await jfetch(url,opt,20000);}
+  catch(e){
+    if(e&&e.status)throw e;
+    return await jfetch(CF_PROXY+encodeURIComponent(url),opt,20000);
+  }
+}
+const CF_LOADER_ENUM={forge:1,fabric:4,quilt:5,neoforge:6};
+const CF_LOADER_NAMES={1:'forge',4:'fabric',5:'quilt',6:'neoforge'};
+function cfLoadersFromMod(m){
+  const out=new Set();
+  (m.gameVersionLatestFiles||[]).forEach(g=>{const l=CF_LOADER_NAMES[g.modLoaderType];if(l)out.add(l);});
+  (m.latestFiles||[]).forEach(f=>(f.gameVersions||[]).forEach(v=>{
+    const lv=String(v).toLowerCase();
+    if(lv==='forge'||lv==='fabric'||lv==='neoforge'||lv==='quilt')out.add(lv);
+  }));
+  return [...out];
+}
+function cfModToCard(m){
+  const li=(m.latestFilesIndexes&&m.latestFilesIndexes[0])||null;
+  return{
+    src:'curseforge',kind:'modpack',id:m.id,slug:m.slug,title:m.name,
+    desc:m.summary||'',icon:(m.logo&&(m.logo.thumbnailUrl||m.logo.url))||'',dl:m.downloadCount||0,follows:0,
+    mcVer:(m.gameVersionLatestFiles&&m.gameVersionLatestFiles[0]&&m.gameVersionLatestFiles[0].gameVersion)||(li&&li.gameVersion)||'',
+    loaders:cfLoadersFromMod(m),updatedAt:new Date(m.dateModified).getTime()||0,
+    author:((m.authors||[])[0]&&m.authors[0].name)||'',
+    cfPath:'minecraft/modpacks/'+m.slug,cfId:m.id,
+  };
+}
+function cfModToWidget(m){
+  return{
+    id:m.id,title:m.name,summary:m.summary||'',
+    description:m.description?stripHtml(m.description).slice(0,3000):'',
+    downloads:{total:m.downloadCount||0,monthly:0},
+    urls:{curseforge:(m.links&&m.links.websiteUrl)||''},
+    thumb:(m.logo&&(m.logo.thumbnailUrl||m.logo.url))||'',
+    versions:[...new Set((m.latestFilesIndexes||[]).map(f=>f.gameVersion).filter(Boolean))].slice(0,12),
+    authors:(m.authors||[]).map(a=>({username:a.name,url:a.url})),
+    files:(m.latestFiles||[]).map(f=>({id:f.id,name:f.displayName,type:f.releaseType===1?'release':f.releaseType===2?'beta':'alpha',versions:f.gameVersions||[],dlUrl:f.downloadUrl||forgecdnUrl(f),uploaded_at:f.fileDate||f.dateModified||''})),
+  };
+}
+async function cfSearchModpacks(q='',page=0,pageSize=40){
+  const params={gameId:'432',classId:'4471',sortField:state.sort==='updated'?'2':'5',sortOrder:'desc',pageSize:String(pageSize),index:String(page*pageSize)};
+  if(state.loader&&state.loader!=='any'&&CF_LOADER_ENUM[state.loader])params.modLoaderType=String(CF_LOADER_ENUM[state.loader]);
+  if(q.trim())params.searchFilter=q.trim();
+  const j=await cfApi('mods/search',params);
+  return (j&&j.data)||[];
+}
+async function cfGetModBySlug(slug){
+  const j=await cfApi('mods/search',{gameId:'432',slug});
+  return (j&&j.data&&j.data[0])||null;
+}
+async function cfGetModById(id){
+  const j=await cfApi('mods/'+id);
+  return (j&&j.data)||null;
+}
+async function cfModsByIds(ids){
+  const out=[];
+  for(let i=0;i<ids.length;i+=50){
+    const body=JSON.stringify({modIds:ids.slice(i,i+50)});
+    const opt={method:'POST',headers:{'x-api-key':SETTINGS.cfKey,'Content-Type':'application/json','Accept':'application/json'},body};
+    let j;
+    try{j=await jfetch(CF_BASE+'mods',opt,25000);}
+    catch(e){if(e&&e.status)throw e;j=await jfetch(CF_PROXY+encodeURIComponent(CF_BASE+'mods'),opt,25000);}
+    out.push(...((j&&j.data)||[]));
+  }
+  return out;
+}
+/* صيغ بديلة ذكية للـ slug عند فشل الرابط (مثل ftb-evolution-2 غير الموجودة على CurseForge) */
+function slugVariants(slug){
+  const out=[slug];
+  const m=slug.match(/^(.+)-\d{1,3}$/);
+  if(m&&m[1].length>=3)out.push(m[1]);
+  if(/-{2,}/.test(slug))out.push(slug.replace(/-{2,}/g,'-'));
+  return [...new Set(out)];
+}
+async function resolveCfSmart(seg,slug){
+  const variants=slugVariants(slug);
+  if(SETTINGS.cfKey){
+    for(const s of variants){
+      try{const mm=await cfGetModBySlug(s);if(mm)return{mod:mm,slug:mm.slug||s,adjusted:s!==slug};}catch(e){}
+    }
+  }
+  let lastErr=null;
+  for(const s of variants){
+    try{const w=await cfw('minecraft/'+seg+'/'+s);return{w,slug:s,adjusted:s!==slug};}catch(e){lastErr=e;}
+  }
+  if(SETTINGS.cfKey&&seg==='modpacks'){
+    try{
+      const list=await cfSearchModpacks(slug.replace(/-+/g,' ').trim(),0,8);
+      if(list&&list.length)return{mod:list[0],slug:list[0].slug,adjusted:true};
+    }catch(e){}
+  }
+  throw lastErr||new Error('المشروع غير موجود في CurseForge');
+}
+
+/* ============ التحميل المباشر (الحزمة، المود المفرد، وكل المودات ZIP) ============ */
+function triggerAnchor(u,name){
+  const a=document.createElement('a');
+  a.href=u;if(name)a.download=name;
+  a.target='_blank';a.rel='noopener';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>a.remove(),1500);
+}
+async function mrLatestFileUrl(pid){
+  const ck='file:'+pid;
+  const c=getCached('mr_cache',ck,6*3600e3);if(c)return c;
+  const vs=await mrVersions(pid);
+  if(!vs||!vs.length)throw new Error('لا توجد ملفات منشورة');
+  const fl=vs[0].files||[];
+  const f=fl.find(x=>x.primary)||fl[0];
+  if(!f||!f.url)throw new Error('لا يوجد رابط تحميل');
+  setCached('mr_cache',ck,f.url);
+  return f.url;
+}
+function forgecdnUrl(f){
+  if(f.downloadUrl)return f.downloadUrl;
+  if(f.fileName)return 'https://mediafilez.forgecdn.net/files/'+Math.floor(f.id/1000)+'/'+(f.id%1000)+'/'+f.fileName;
+  return '';
+}
+async function cfFileUrls(fileIds){
+  const out={};
+  for(let i=0;i<fileIds.length;i+=50){
+    const chunk=fileIds.slice(i,i+50);
+    const opt={method:'POST',headers:{'x-api-key':SETTINGS.cfKey,'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({fileIds:chunk})};
+    let j;
+    try{j=await jfetch(CF_BASE+'mods/files',opt,25000);}
+    catch(e){if(e&&e.status)throw e;j=await jfetch(CF_PROXY+encodeURIComponent(CF_BASE+'mods/files'),opt,25000);}
+    ((j&&j.data)||[]).forEach(fl=>{const u=forgecdnUrl(fl);if(u)out[fl.id]=u;});
+  }
+  return out;
+}
+/* يجمع روابط تحميل مودات الحزمة المعروضة حسب مصدرها */
+async function gatherZipItems(prog){
+  const rows=(modal&&modal.rows)||[];
+  let errs=0;
+  const cfIds=[...new Set(rows.filter(r=>r.cfFileId&&SETTINGS.cfKey&&!r.proj&&!r.fileUrl).map(r=>r.cfFileId))];
+  let cfMap={};
+  if(cfIds.length){try{cfMap=await cfFileUrls(cfIds);}catch(e){errs+=cfIds.length;}}
+  const mrRows=rows.filter(r=>r.proj&&!r.fileUrl);
+  let done=rows.filter(r=>r.fileUrl).length+(cfIds.length?(Object.keys(cfMap).length||cfIds.length):0);
+  const total=Math.max(rows.length,1);
+  if(prog)prog(done,total);
+  await pool(mrRows,4,async r=>{
+    try{r._zipUrl=await mrLatestFileUrl(r.proj.project_id);}
+    catch(e){r.zipErr=e.message;errs++;}
+    done++;if(prog)prog(done,total);
+  });
+  const items=[];
+  rows.forEach(r=>{
+    const u=r.fileUrl||r._zipUrl||(r.cfFileId&&cfMap[r.cfFileId]);
+    if(u)items.push({t:r.title,u});
+  });
+  return{items,errs,total:rows.length};
+}
+async function downloadModsZip(){
+  if(!modal||!modal.rows||!modal.rows.length){toast('افتح نافذة حزمة أولاً ثم اضغط الزر','info');return;}
+  if(!window.JSZip){toast('مكتبة الضغط لم تُحمّل — تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة','error');return;}
+  const btn=$('#btnZipAll');
+  const prog=$('#relProg');const bar=prog?prog.querySelector('i'):null;
+  try{
+    if(btn)btn.disabled=true;
+    if(prog){prog.style.display='block';if(bar)bar.style.width='0%';}
+    if(btn)btn.textContent='جاري جمع الروابط…';
+    const need=(modal.rows||[]).filter(r=>r.proj||r.fileUrl||(r.cfFileId&&SETTINGS.cfKey)).length;
+    if(!need){
+      toast(modal.rows.some(r=>r.cfFileId||r.cfSlug)?'روابط تحميل مودات CurseForge تحتاج مفتاح CurseForge الرسمي المجاني — أضفه من الإعدادات':'لا توجد روابط تحميل متاحة لهذه القائمة','info',7000);
+      return;
+    }
+    if(need>250&&!confirm('هذه الحزمة تحتوي '+need+' موداً — التحميل قد يستغرق وقتاً طويلاً ويستهلك ذاكرة المتصفح. هل تريد المتابعة؟'))return;
+    const gi=await gatherZipItems((d,t)=>{if(bar)bar.style.width=Math.round(d/Math.max(t,1)*100)+'%';if(btn)btn.textContent='جاري جمع الروابط '+d+'/'+t;});
+    const items=gi.items;
+    if(!items.length){toast('تعذر جلب أي رابط تحميل للمودات — أعد المحاولة أو أضف مفتاح CurseForge الرسمي','error',7000);return;}
+    const zip=new JSZip();
+    const used={};let ok=0,fail=0;
+    for(let i=0;i<items.length;i++){
+      const it=items[i];
+      if(btn)btn.textContent='تحميل المودات '+ok+'/'+items.length+(fail?' (فشل '+fail+')':'');
+      try{
+        const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),60000);
+        const r=await fetch(it.u,{signal:ctl.signal});clearTimeout(tm);
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const blob=await r.blob();
+        let fname='';
+        try{fname=decodeURIComponent((new URL(it.u).pathname.split('/').pop()||''));}catch(e){}
+        const safe=(it.t||'mod').replace(/[\\/:*?"<>|]+/g,'-').slice(0,60)||'mod';
+        if(!fname||fname.length>90||!/\.jar$|\.zip$|\.litemod$/i.test(fname))fname=safe+'.jar';
+        used[fname]=(used[fname]||0)+1;
+        if(used[fname]>1)fname=fname.replace(/(\.[a-z]+)$/i,'-'+used[fname]+'$1');
+        zip.file(fname,blob);ok++;
+      }catch(e){fail++;}
+      if(bar)bar.style.width=Math.round((i+1)/items.length*100)+'%';
+    }
+    if(btn)btn.textContent='جاري إنشاء ZIP…';
+    const blob2=await zip.generateAsync({type:'blob',compression:'STORE'},meta=>{if(btn&&meta.percent)btn.textContent='إنشاء ZIP '+Math.round(meta.percent)+'%';});
+    const rawName=(modal.proj&&modal.proj.title)||(modal.meta&&(modal.meta.name||modal.meta.src))||'modpack';
+    const packName=String(rawName).replace(/[^\w\u0600-\u06FF-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'modpack';
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob2);
+    a.download=packName+'-mods.zip';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},10000);
+    toast('<b>تم تجهيز ملف ZIP فيه '+ok+' موداً!</b>'+(fail?' (فشل تحميل '+fail+' مود)':'')+'<br>لتثبيت الحزمة تلقائياً حمّل أيضاً ملف الحزمة الأصلي (mrpack أو zip) وافتحه بمشغّل Modrinth أو CurseForge','success',12000);
+  }catch(e){
+    toast('فشل تجهيز ZIP: '+esc(e.message||'خطأ غير معروف'),'error',7000);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='تحميل كل المودات (ZIP)';}
+    if(prog)prog.style.display='none';
+  }
+}
+async function downloadCard(c,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='جاري…';
+  try{
+    let u=null,isPage=false;
+    if(c.src==='modrinth')u=await mrLatestFileUrl(c.id);
+    else{
+      if(SETTINGS.cfKey&&c.cfId){
+        try{
+          const m=await cfGetModById(c.cfId);
+          const fid=(m.latestFilesIndexes&&m.latestFilesIndexes[0]&&m.latestFilesIndexes[0].fileId)||((m.latestFiles&&m.latestFiles[0]||{}).id);
+          if(fid){const map=await cfFileUrls([fid]);u=map[fid]||null;}
+        }catch(e){}
+      }
+      if(!u){
+        try{
+          const w=await cfw(c.cfPath||('minecraft/modpacks/'+c.slug));
+          const f=cfLatestFile(w.files);
+          if(f&&(f.dlUrl||f.url))u=f.dlUrl||f.url;
+          else if(f&&f.id){u=(cfPackUrl(w)||('https://www.curseforge.com/minecraft/modpacks/'+c.slug))+'/files/'+f.id;isPage=true;}
+        }catch(e){}
+      }
+    }
+    if(u){
+      triggerAnchor(u);
+      toast(isPage?'افتح صفحة الملف واضغط زر Download الأحمر (الرابط المباشر يحتاج مفتاح CurseForge المجاني من الإعدادات)':'بدأ تحميل أحدث ملف للحزمة — تحقق من التنزيلات','success',isPage?8000:5000);
+    }else toast('تعذر إيجاد رابط التحميل — افتح صفحة الحزمة وحمّل منها','info',6000);
+  }catch(e){toast('فشل التحميل: '+esc(e.message||'خطأ'),'error',6000);}
+  btn.disabled=false;btn.textContent=old;
+}
+
+/* ============ ترجمة Gemini ============ */
+async function geminiTranslate(text){
+  if(!SETTINGS.key)throw{noKey:true,message:'أدخل مفتاح Gemini API أولاً من زر الإعدادات أعلى الصفحة'};
+  const src=String(text||'').trim().slice(0,3600);
+  if(!src)return'';
+  const ck=SETTINGS.model+'::'+hashStr(src);
+  const c=getCached('tr_cache',ck,30*24*3600e3);if(c)return c;
+  const prompt='أنت مترجم محترف متخصص في مصطلحات لعبة ماين كرافت (Minecraft). ترجم النص التالي إلى العربية الفصحى المبسطة والواضحة. قواعد مهمة: احتفظ بأسماء المودات وأسماء الشخصيات والعناصر التقنية بالإنجليزية كما هي داخل قوسين عند الحاجة، ولا تضف أي شرح أو مقدمات، أعد الترجمة فقط:\n\n'+src;
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(SETTINGS.model)}:generateContent?key=${encodeURIComponent(SETTINGS.key)}`;
+  let j;
+  try{
+    j=await jfetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,maxOutputTokens:2048}})},45000);
+  }catch(e){
+    if(e.status===400&&/API key/i.test(e.message||''))throw{message:'مفتاح Gemini غير صالح — تأكد من نسخه كاملاً من إعدادات الموقع'};
+    if(e.status===429)throw{message:'تم تجاوز حصة Gemini المجانية مؤقتاً (429) — انتظر دقيقة أو استخدم موديل أسرع مثل flash-lite'};
+    if(e.status===404)throw{message:'الموديل المختار غير متاح لمفتاحك — جرب موديل gemini-2.5-flash من الإعدادات'};
+    throw{message:'فشل الاتصال بـ Gemini: '+(e.message||'خطأ شبكة')};
+  }
+  const out=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts
+    ?j.candidates[0].content.parts.map(p=>p.text||'').join(''):'';
+  if(!out)throw{message:'لم يُعد Gemini نتيجة — جرب مرة أخرى'};
+  setCached('tr_cache',ck,out.trim(),400);
+  return out.trim();
+}
+
+/* ============ تحليل الروابط ============ */
+function parseLink(input){
+  const s=(input||'').trim();
+  if(!s)return null;
+  let m=s.match(/modrinth\.com\/(modpack|mod|plugin|resourcepack|shader|project)\/([A-Za-z0-9_-]+)/i);
+  if(m)return{source:'modrinth',seg:m[1].toLowerCase(),ref:m[2],type:m[1].toLowerCase()==='modpack'?'modpack':'unknown'};
+  m=s.match(/(?:legacy\.)?curseforge\.com\/minecraft\/(modpacks|mc-mods|texture-packs|worlds|blogs)\/([A-Za-z0-9_-]+)/i);
+  if(m)return{source:'curseforge',seg:m[1].toLowerCase(),ref:m[2],type:m[1].toLowerCase()==='modpacks'?'modpack':'mod'};
+  m=s.match(/curseforge\.com\/minecraft\/search.*%3B([0-9]+)/);
+  if(m)return{source:'curseforge',seg:'id',ref:m[1],type:'unknown'};
+  if(/^[A-Za-z0-9_-]{3,60}$/.test(s)&&!/\.zip$/i.test(s))return{source:'modrinth',seg:'project',ref:s,type:'unknown'};
+  return null;
+}
+/* ============ حالة العرض والقائمة المشهورة ============ */
+/* قائمة مختارة من أشهر حزم CurseForge — تُعرض دون مفتاح عبر CFWidget (الفشل يُتجاهل بصمت) */
+const CF_CURATED_SLUGS=['all-the-mods-10','all-the-mods-9','all-the-mods-8','all-the-mods-7','all-the-mods-6','rlcraft','skyfactory-4','ftb-evolution','better-mc-fabric-bmc1','roguelike-adventures-and-dungeons-2','better-mc-forge-bmc2','craft-to-exile-2','hexxit-updated','dawn-craft','divine-journey-2','gt-new-horizons','create-perfect-world','cave-factory','enigmatica9','enigmatica6','ftb-academy','ftb-interactions','agrarian-skies-2','space-astronomy-2','nomifactory','deceasedcraft','ftb-presents-skyfactory-3','life-in-the-village-3','cottage-witch','valhelsia-3','medieval-mc','mc-eternal','stoneblock-2','stoneblock-3','project-ozone-3','ftb-revelation','craftoria'];
+const MR_PAGE=40,CF_OFFICIAL_PAGE=40,CF_CURATED_CHUNK=20;
+let cfCuratedIdx=0;
+let state={cards:[],filter:'all',query:'',mrOffset:0,cfPage:0,loader:'any',sort:'downloads'};
+let modal=null;       // بيانات النافذة الرئيسية المفتوحة
+let relOpen=null;     // بيانات نافذة تبعيات المود
+
+function mrHitToCard(h){
+  const loaders=(h.categories||[]).filter(c=>MR_LOADERS.includes(c));
+  return{
+    src:'modrinth',kind:'modpack',id:h.project_id,slug:h.slug,title:h.title,
+    desc:h.description||'',icon:h.icon_url||'',dl:h.downloads||0,follows:h.follows||0,
+    mcVer:(h.versions&&h.versions.length)?h.versions[h.versions.length-1]:'',
+    updatedAt:new Date(h.date_modified).getTime()||0,
+    loaders:loaders,author:h.author||'',cfPath:null,
+  };
+}
+function cfwAllFiles(w){
+  const out=[...(w.files||[])];
+  if(w.versions&&typeof w.versions==='object'&&!Array.isArray(w.versions)){
+    Object.values(w.versions).forEach(arr=>{if(Array.isArray(arr))out.push(...arr);});
+  }
+  return out;
+}
+function cfwToCard(w,slug){
+  const f=cfLatestFile(w.files);
+  const allF=cfwAllFiles(w);
+  const mcv=allF.flatMap(x=>x.versions||[]).find(v=>/^\d+\.\d+(\.\d+)?(-\w+)?$/.test(String(v)));
+  const mcVer=mcv||((f&&f.versions&&f.versions.length)?f.versions[f.versions.length-1]:'');
+  const loaders=[...new Set(allF.flatMap(x=>(x.versions||[]).map(v=>String(v).toLowerCase())).filter(v=>v==='forge'||v==='fabric'||v==='neoforge'||v==='quilt'))];
+  const ts=allF.map(x=>new Date(x.uploaded_at||'').getTime()||0).filter(Boolean);
+  return{
+    src:'curseforge',kind:'modpack',id:w.id,slug:slug,title:w.title,
+    desc:w.summary||'',icon:w.thumb||'',dl:(w.downloads&&w.downloads.total)||0,follows:0,
+    mcVer:mcVer,
+    loaders:loaders,updatedAt:ts.length?Math.max(...ts):0,
+    author:(w.authors&&w.authors[0]&&w.authors[0].username)||'',
+    cfPath:'minecraft/modpacks/'+slug,
+  };
+}
+function cardHtml(c,i){
+  const badge=c.src==='curseforge'?'<span class="badge cf">CurseForge</span>':'<span class="badge mr">Modrinth</span>';
+  const safeTitle=(c.title||'').replace(/[^A-Za-z0-9 ]/g,'');
+  const icon=c.icon?`<img class="cicon" src="${esc(c.icon)}" alt="" loading="lazy" onerror="this.outerHTML=fallbackIcon('${safeTitle}',52)">`:fallbackIcon(c.title,52);
+  const chips=(c.loaders||[]).slice(0,2).map(l=>`<span class="chip">${esc(l)}</span>`).join('');
+  const ver=c.mcVer?`<span class="chip">${esc(c.mcVer)}</span>`:'';
+  const siteUrl=c.src==='modrinth'?`https://modrinth.com/modpack/${c.slug}`:cfPackUrl({urls:{curseforge:`https://www.curseforge.com/minecraft/modpacks/${c.slug}`}});
+  return `<div class="card" data-src="${c.src}" data-title="${esc(c.title.toLowerCase())}">
+    <div class="chead">${icon}
+      <div style="min-width:0"><div class="ctitle">${esc(c.title)}</div>
+      <div class="cmeta">${badge}${chips}${ver}${c.author?`<span class="chip">${esc(c.author)}</span>`:''}</div></div>
+    </div>
+    <div class="cdesc">${esc(c.desc)}</div>
+    <div class="cstats">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>${fmtNum(c.dl)} تحميل</span>
+      ${c.follows?`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>${fmtNum(c.follows)}</span>`:''}
+    </div>
+    <div class="cbtns">
+      <button class="btn primary" data-act="rel" data-i="${i}">التبعيات</button>
+      <button class="btn" data-act="dl" data-i="${i}" title="تحميل أحدث ملف للحزمة مباشرة">تحميل</button>
+      <button class="btn" data-act="ar" data-i="${i}" title="شرح الحزمة بالعربي بالذكاء الاصطناعي">الوصف بالعربي</button>
+      <a class="btn" href="${esc(siteUrl)}" target="_blank" rel="noopener" title="فتح صفحة الحزمة">الموقع</a>
+    </div>
+  </div>`;
+}
+function renderGrid(){
+  const g=$('#grid');
+  const q=state.query.trim().toLowerCase();
+  let cards=q?(state.results||[]):state.cards;
+  if(state.filter!=='all')cards=cards.filter(c=>c.src===state.filter);
+  if(state.loader!=='any')cards=cards.filter(c=>(c.loaders||[]).includes(state.loader));
+  if(q)cards=cards.filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q));
+  if(state.sort==='updated')cards=[...cards].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  else cards=[...cards].sort((a,b)=>(b.dl||0)-(a.dl||0));
+  state.viewCards=cards;
+  const emptyMsg=state.loader!=='any'
+    ?`لا توجد ${({forge:'حزم فورج',fabric:'حزم فابريك',neoforge:'حزم نيو فورج',quilt:'حزم كويلت'})[state.loader]||'حزم'} في القائمة المحمّلة — اضغط «تحميل المزيد» أو غيّر المحمل${!SETTINGS.cfKey&&state.filter!=='modrinth'?' — لتصفية CurseForge الكاملة أضف مفتاحه المجاني من الإعدادات':''}`
+    :'لا توجد نتائج — جرب كلمة أخرى أو غيّر المصدر';
+  g.innerHTML=cards.length?cards.map((c,i)=>cardHtml(c,i)).join(''):`<div style="grid-column:1/-1;text-align:center;color:var(--faint);padding:40px">${emptyMsg}</div>`;
+  $('#countInfo').textContent=`عرض ${cards.length} من ${state.cards.length} مودبات`;
+}
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const c=(state.viewCards||[])[+b.dataset.i];if(!c)return;
+  if(b.dataset.act==='rel')openMainModal(c);
+  if(b.dataset.act==='dl')downloadCard(c,b);
+  if(b.dataset.act==='ar')openMainModal(c,{autoTranslate:true});
+});
+
+/* --- تحميل القائمة (Modrinth + CurseForge) مع تحميل المزيد --- */
+async function loadMoreMr(){
+  const s=await mrSearch('',MR_PAGE,state.mrOffset||0);
+  state.mrOffset=(state.mrOffset||0)+((s.hits||[]).length);
+  return (s.hits||[]).map(mrHitToCard);
+}
+async function loadCfCards(){
+  if(SETTINGS.cfKey){
+    const mods=await cfSearchModpacks('',state.cfPage,CF_OFFICIAL_PAGE);
+    state.cfPage++;
+    return mods.map(cfModToCard);
+  }
+  const chunk=CF_CURATED_SLUGS.slice(cfCuratedIdx,cfCuratedIdx+CF_CURATED_CHUNK);
+  if(!chunk.length)return[];
+  cfCuratedIdx+=chunk.length;
+  const out=[];
+  const failed=[];
+  await pool(chunk,3,async(slug)=>{
+    try{const w=await cfw('minecraft/modpacks/'+slug);out.push(cfwToCard(w,slug));}catch(e){failed.push(slug);}
+  });
+  /* محاولة ثانية لما فشل بسبب حد المعدل */
+  if(failed.length&&failed.length<chunk.length){
+    await sleep(4500);
+    await pool(failed,2,async(slug)=>{
+      try{const w=await cfw('minecraft/modpacks/'+slug);out.push(cfwToCard(w,slug));}catch(e){}
+    });
+  }
+  out.sort((a,b)=>b.dl-a.dl);
+  return out;
+}
+async function loadFeatured(){
+  const g=$('#grid');
+  state.mrOffset=0;state.cfPage=0;cfCuratedIdx=0;state.cards=[];state.results=[];
+  g.innerHTML=Array.from({length:10},()=>'<div class="sk"></div>').join('');
+  const[jr,jc]=await Promise.all([
+    loadMoreMr().catch(e=>{toast('تعذر جلب قائمة Modrinth: '+esc(e.message),'error');return[];}),
+    loadCfCards().catch(e=>{toast('تعذر جلب قائمة CurseForge: '+esc(e.message),'error');return[];}),
+  ]);
+  state.cards=[...jr,...jc];
+  state.results=[];
+  renderGrid();
+  updateMoreBtn();
+}
+async function loadMore(){
+  const btn=$('#btnMore');
+  btn.disabled=true;btn.textContent='جاري التحميل…';
+  try{
+    const jobs=[];
+    if(state.filter!=='curseforge')jobs.push(loadMoreMr());
+    if(state.filter!=='modrinth')jobs.push(loadCfCards());
+    const all=(await Promise.all(jobs)).flat().filter(c=>c&&c.title);
+    state.cards.push(...all);
+    renderGrid();
+    if(!all.length){toast('وصلتَ إلى نهاية القائمة','info');$('#moreWrap').style.display='none';}
+  }catch(e){toast('تعذر تحميل المزيد: '+esc(e.message),'error');}
+  btn.disabled=false;btn.textContent='تحميل المزيد من المودبات';
+  updateMoreBtn();
+}
+function updateMoreBtn(){
+  const w=$('#moreWrap');
+  if(w)w.style.display=(state.query||!state.cards.length)?'none':'';
+}
+
+/* --- البحث --- */
+let searchTimer=null,searchCtl=0;
+async function runSearch(q){
+  state.query=q;
+  if(!q){state.results=[];renderGrid();updateMoreBtn();return;}
+  const my=++searchCtl;
+  $('#grid').innerHTML=Array.from({length:10},()=>'<div class="sk"></div>').join('');
+  try{
+    const s=await mrSearch(q,40);
+    if(my!==searchCtl)return;
+    const mrCards=(s.hits||[]).map(mrHitToCard);
+    let cfCards=state.cards.filter(c=>c.src==='curseforge').filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));
+    if(SETTINGS.cfKey){
+      try{
+        const mods=await cfSearchModpacks(q,0,40);
+        const seen={};cfCards.forEach(c=>seen[c.slug]=1);
+        mods.map(cfModToCard).forEach(c=>{if(!seen[c.slug]){cfCards.push(c);seen[c.slug]=1;}});
+      }catch(e){if(my===searchCtl)toast('تعذر البحث في CurseForge الرسمي: '+esc(e.message),'error',5000);}
+    }
+    state.results=[...mrCards,...cfCards];
+    renderGrid();
+    if(!mrCards.length&&!cfCards.length)toast('لا نتائج لهذا البحث','info');
+  }catch(err){if(my===searchCtl){toast('فشل البحث: '+esc(err.message),'error');state.results=[];renderGrid();}}
+}
+$('#searchInput').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  const v=e.target.value;
+  searchTimer=setTimeout(()=>runSearch(v.trim()),450);
+});
+
+/* --- تبويبات الفلترة + فلاتر المحمل والترتيب --- */
+$('#tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(!t)return;
+  $$('#tabs .tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  state.filter=t.dataset.f;
+  renderGrid();
+});
+function bindChips(wrapId,key){
+  const wrap=$('#'+wrapId);if(!wrap)return;
+  wrap.addEventListener('click',e=>{
+    const c=e.target.closest('.fchip');if(!c||c.classList.contains('active'))return;
+    $$('.fchip',wrap).forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state[key]=c.dataset[key];
+    if(state.query){state.results=[];runSearch(state.query);}
+    else loadFeatured();
+  });
+}
+bindChips('loaderChips','loader');
+bindChips('sortChips','sort');
+
+/* ============ رفع ملف الحزمة (zip / mrpack) ============ */
+const dz=$('#dropZone'),zi=$('#zipInput');
+['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('hover');}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('hover');}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handleZipFile(f);});
+zi.addEventListener('change',e=>{const f=e.target.files[0];if(f)handleZipFile(f);zi.value='';});
+async function handleZipFile(file){
+  if(!/\.zip$|\.mrpack$/i.test(file.name)){toast('الملف يجب أن يكون .zip أو .mrpack','error');return;}
+  if(!window.JSZip){toast('مكتبة فك الضغط لم تُحمّل — تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة','error');return;}
+  toast('جاري قراءة الملف…','info',2000);
+  try{
+    const zip=await JSZip.loadAsync(file);
+    if(zip.file('modrinth.index.json')){
+      const idx=JSON.parse(await zip.file('modrinth.index.json').async('string'));
+      openMrpackModal(idx,file.name);
+    }else if(zip.file('manifest.json')){
+      const man=JSON.parse(await zip.file('manifest.json').async('string'));
+      let modlist=[];
+      const ml=zip.file('modlist.html');
+      if(ml){
+        const html=await ml.async('string');
+        const doc=new DOMParser().parseFromString(html,'text/html');
+        modlist=$$('li a[href]',doc).map(a=>{
+          const href=a.getAttribute('href')||'';
+          const seg=href.split('/').filter(Boolean);
+          return{slug:seg.pop(),name:a.textContent.trim()};
+        });
+      }
+      openCfZipModal(man,modlist,file.name);
+    }else{
+      toast('لم أجد manifest.json ولا modrinth.index.json داخل الملف — تأكد أن هذا ملف مودبات كامل','error',6000);
+    }
+  }catch(e){
+    toast('تعذر قراءة الملف: '+esc(e.message||'ملف تالف'),'error',6000);
+  }
+}
+/* ============ إدارة النوافذ ============ */
+function openOverlay(id){$('#'+id).classList.add('open');document.body.style.overflow='hidden';}
+function closeOverlay(id){$('#'+id).classList.remove('open');document.body.style.overflow='';if(id==='ovMain')modal=null;if(id==='ovRel')relOpen=null;}
+$$('.overlay').forEach(ov=>ov.addEventListener('mousedown',e=>{if(e.target===ov)closeOverlay(ov.id);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.overlay.open').forEach(ov=>closeOverlay(ov.id));}});
+$$('.mclose').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));
+function loadingModal(title){
+  $('#modalContent').innerHTML=`<div class="mhead"><div class="mi"><h2>${esc(title)}</h2><div class="msub">جاري جلب البيانات…</div></div><button class="mclose" data-close="ovMain">&#10005;</button></div>
+  <div class="mbody"><div class="spin"></div><div class="loadtxt">لحظة واحدة…</div></div>`;
+  bindClose();
+  openOverlay('ovMain');
+  $('#ovMain').scrollTop=0;
+}
+function bindClose(){$$('#modalContent .mclose').forEach(b=>b.addEventListener('click',()=>closeOverlay('ovMain')));$$('.overlay .mclose').forEach(b=>{if(!b.dataset.close)b.dataset.close='ovMain';});}
+
+/* ============ التسميات ============ */
+const TYPE_AR={required:'مطلوبة',optional:'اختيارية',embedded:'مدمجة',incompatible:'غير متوافقة'};
+const TYPE_ORDER=['required','optional','embedded','incompatible'];
+
+/* ============ فتح من البطاقة أو الرابط ============ */
+async function openMainModal(card,opts={}){
+  if(card.src==='modrinth'){
+    loadingModal(card.title);
+    try{
+      let p=getCached('mr_cache','proj:'+card.slug,6*3600e3);
+      if(!p){p=await mrProject(card.slug);p.body=(p.body||'').slice(0,12000);setCached('mr_cache','proj:'+card.slug,p);}
+      if(p.project_type==='modpack')await renderMrPackModal(p,opts);
+      else await renderMrModModal(p,opts);
+    }catch(e){showErrorModal('تعذر جلب بيانات الحزمة من Modrinth',e);}
+  }else{
+    loadingModal(card.title);
+    try{
+      let w=null;
+      if(SETTINGS.cfKey&&card.cfId){try{const m=await cfGetModById(card.cfId);if(m)w=cfModToWidget(m);}catch(e){}}
+      if(!w)w=await cfw(card.cfPath||('minecraft/modpacks/'+card.slug));
+      await renderCfPackModal(w,card);
+    }catch(e){showErrorModal('تعذر جلب بيانات الحزمة من CurseForge',e);}
+  }
+}
+function showErrorModal(msg,e,ctx){
+  const slug=(ctx&&ctx.slug)||'';
+  const qname=slug.replace(/-+/g,' ').trim();
+  const cfUrl=slug?`https://www.curseforge.com/minecraft/search?search=${encodeURIComponent(slug)}&class=modpacks`:'';
+  const mrUrl=slug?`https://modrinth.com/modpacks?q=${encodeURIComponent(qname)}`:'';
+  $('#modalContent').innerHTML=`<div class="mhead"><div class="mi"><h2>حدث خطأ</h2><div class="msub">${esc(msg)}</div></div><button class="mclose" data-close="ovMain">&#10005;</button></div>
+  <div class="mbody"><div class="note">${esc(e&&e.message?e.message:'خطأ غير معروف')}</div>
+  ${slug?`<div class="note info" style="margin-top:10px">جرّب البحث بالاسم: <a href="${cfUrl}" target="_blank" rel="noopener">"${esc(qname)}" في CurseForge</a> أو <a href="${mrUrl}" target="_blank" rel="noopener">في Modrinth</a> — وتأكد أن الرابط كامل وصحيح. أو اسحب ملف الحزمة (zip) في الأعلى لعرض موداتها مباشرة دون رابط.</div>`:''}
+  ${!SETTINGS.cfKey?`<div class="note info" style="margin-top:10px"><b>سبب شائع:</b> خدمة CFWidget الوسيطة لا تفهرس كل الحزم (خصوصاً الجديدة مثل ftb-evolution-2). أضف <b>مفتاح CurseForge API المجاني</b> من الإعدادات ليتحقق الموقع من curseforge.com مباشرة ويعرض الحزمة كاملة.<br><button class="btn sm primary" id="errOpenSet" style="margin-top:8px">إضافة المفتاح من الإعدادات (دقيقتان)</button></div>`:''}
+  <div style="font-size:12.5px;color:var(--faint);line-height:1.9">ملاحظة: بعض بيانات CurseForge تحتاج وقتاً لأول مرة (خدمة CFWidget تعالج الطلب) — جرب الزر مرة أخرى بعد دقيقة.</div></div>`;
+  bindClose();
+  const eos=$('#errOpenSet');if(eos)eos.addEventListener('click',()=>openSettings());
+}
+async function goFromLink(){
+  const val=$('#linkInput').value;
+  const p=parseLink(val);
+  if(!p){toast('الرابط غير مفهوم — الصق رابطاً من <b>modrinth.com</b> أو <b>curseforge.com</b> لمودبات أو مود','error',6000);return;}
+  if(p.source==='modrinth'){
+    loadingModal(p.ref);
+    try{
+      let pr=getCached('mr_cache','proj:'+p.ref,6*3600e3);
+      if(!pr){pr=await mrProject(p.ref);pr.body=(pr.body||'').slice(0,12000);setCached('mr_cache','proj:'+pr.slug,pr);}
+      if(pr.project_type==='modpack')await renderMrPackModal(pr,{});else await renderMrModModal(pr,{});
+    }catch(e){showErrorModal('تعذر جلب المشروع من Modrinth — تأكد من الرابط',e);}
+  }else{
+    if(p.seg==='modpacks'){
+      loadingModal(p.ref);
+      try{
+        const res=await resolveCfSmart('modpacks',p.ref);
+        const w=res.mod?cfModToWidget(res.mod):res.w;
+        if(res.adjusted)toast(`لم أجد بالضبط "<b>${esc(p.ref)}</b>" على CurseForge — عرضتُ الأقرب: <b>${esc(w.title)}</b>. إن لم يكن المقصود تحقق من الرابط`,'info',9000);
+        await renderCfPackModal(w,{src:'curseforge',kind:'modpack',slug:res.slug,title:w.title,cfId:res.mod?res.mod.id:undefined});
+      }catch(e){showErrorModal('لم أجد هذه الحزمة على CurseForge — قد يكون الرابط خاطئاً أو الحزمة جديدة غير مفهرسة بعد',e,{slug:p.ref});}
+    }else if(p.seg==='mc-mods'){
+      loadingModal(p.ref);
+      try{
+        const res=await resolveCfSmart('mc-mods',p.ref);
+        const w=res.mod?cfModToWidget(res.mod):res.w;
+        if(res.adjusted)toast(`لم أجد بالضبط "<b>${esc(p.ref)}</b>" — عرضتُ الأقرب: <b>${esc(w.title)}</b>`,'info',9000);
+        await renderCfModModal(w,res.slug);
+      }catch(e){showErrorModal('لم أجد هذا المود على CurseForge',e,{slug:p.ref});}
+    }else{toast('يدعم الموقع روابط المودبات (modpacks) والمودات (mc-mods) في CurseForge','info');}
+  }
+}
+$('#btnGo').addEventListener('click',goFromLink);
+$('#linkInput').addEventListener('keydown',e=>{if(e.key==='Enter')goFromLink();});
+
+/* ============ أقسام مشتركة داخل النافذة ============ */
+function headHtml(icon,title,srcBadge,author,sub){
+  const ic=icon?`<img class="micon" src="${esc(icon)}" alt="" onerror="this.style.display='none'">`:'';
+  return `<div class="mhead">${ic}<div class="mi">
+    <h2>${esc(title)} ${srcBadge}</h2>
+    <div class="msub">${author?`بواسطة <b>${esc(author)}</b> — `:''}${esc(sub||'')}</div>
+  </div><button class="mclose" data-close="ovMain">&#10005;</button></div>`;
+}
+function descSection(id,title,origText){
+  return `<div class="sect"><h3>${esc(title)} <span class="tag">شرح عربي AI</span>
+    <button class="btn sm" id="${id}_btn" style="margin-inline-start:auto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+      ترجم بالذكاء الاصطناعي
+    </button></h3>
+    <div class="ar-box empty" id="${id}_box">اضغط زر الترجمة ليشرح Gemini هذا القسم بالعربية (يتطلب مفتاح مجاني من الإعدادات)</div>
+    <details class="orig"><summary>عرض النص الأصلي (English)</summary><div class="otext">${esc(origText||'—')}</div></details>
+  </div>`;
+}
+function bindDescTranslate(id,getText){
+  const b=$('#'+id+'_btn'),box=$('#'+id+'_box');
+  b&&b.addEventListener('click',async()=>{
+    if(!SETTINGS.key){openSettings();toast('أدخل مفتاح Gemini API أولاً — الشرح مجاني بخطوات بسيطة','info',5000);return;}
+    b.disabled=true;b.innerHTML='جاري الترجمة…';
+    try{
+      const t=await geminiTranslate(getText());
+      box.classList.remove('empty');box.textContent=t;
+    }catch(e){toast(esc(e.message||'فشلت الترجمة'),'error',6000);}
+    b.disabled=false;b.innerHTML='ترجم مرة أخرى';
+  });
+}
+function modRowHtml(r,i){
+  const ic=r.icon?`<img class="micn" src="${esc(r.icon)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<div class="micn nopic" style="display:flex;align-items:center;justify-content:center;color:var(--faint);font-weight:700">${esc((r.title||'?').charAt(0).toUpperCase())}</div>`;
+  const typeChip=r.type?`<span class="chip" style="color:${r.type==='incompatible'?'var(--danger)':r.type==='optional'?'var(--warn)':'#7dd3fc'}">${TYPE_AR[r.type]||''}</span>`:'';
+  const dl=r.dl?`<span class="chip">${fmtNum(r.dl)} تحميل</span>`:'';
+  const ar=r.arText?`<div class="rar show">${esc(r.arText)}</div>`:'<div class="rar"></div>';
+  return `<div class="modrow" data-row="${i}">
+    ${ic}
+    <div class="mbody-r">
+      <div class="rtitle"><a href="${esc(r.link||'#')}" target="_blank" rel="noopener">${esc(r.title)}</a> ${typeChip} ${dl}</div>
+      <div class="rdesc">${esc(r.desc||'')}</div>
+      ${ar}
+    </div>
+    <div class="rbtns">
+      ${(r.fileUrl||r.proj||(r.cfFileId&&SETTINGS.cfKey))?'<button class="btn" data-ract="dl" data-ri="'+i+'" title="تحميل ملف هذا المود">تحميل</button>':''}
+      <button class="btn" data-ract="ar" data-ri="${i}" title="شرح المود بالعربي بالذكاء الاصطناعي">شرح بالعربي</button>
+      ${r.canDeps?`<button class="btn" data-ract="deps" data-ri="${i}" title="عرض تبعيات هذا المود">تبعياته</button>`:''}
+      ${r.link?`<a class="btn" href="${esc(r.link)}" target="_blank" rel="noopener">الموقع</a>`:''}
+    </div>
+  </div>`;
+}
+
+/* ============ مودبات Modrinth ============ */
+async function mrAuthor(p){
+  try{
+    let mem=getCached('mr_cache','members:'+p.id,6*3600e3);
+    if(!mem){
+      const raw=await jfetch(`https://api.modrinth.com/v2/project/${p.id}/members`);
+      mem=raw.map(m=>({u:(m.user&&m.user.username)||'',r:m.role||'',o:m.ordering||0}));
+      setCached('mr_cache','members:'+p.id,mem);
+    }
+    const own=mem.find(m=>m.o===0)||mem.find(m=>/owner/i.test(m.r))||mem[0];
+    return own?own.u:'';
+  }catch(e){return '';}
+}
+async function renderMrPackModal(p,opts){
+  const loaders=(p.categories||[]).filter(c=>MR_LOADERS.includes(c));
+  const gv=(p.game_versions&&p.game_versions.length)?p.game_versions[p.game_versions.length-1]:'';
+  const srcBadge='<span class="badge mr">Modrinth</span>';
+  const origDesc=[p.description,stripMd(p.body).slice(0,2500)].filter(Boolean).join('\n\n').slice(0,3000);
+  const author=await mrAuthor(p);
+  $('#modalContent').innerHTML=
+    headHtml(p.icon_url,p.title,srcBadge,author,p.description)
+    +`<div class="mbody">
+      <div class="statrow">
+        <div class="stat">التحميلات<b>${fmtNum(p.downloads)}</b></div>
+        ${p.follows?`<div class="stat">المتابعين<b>${fmtNum(p.follows)}</b></div>`:''}
+        ${gv?`<div class="stat">أحدث نسخة ماين كرافت<b>${esc(gv)}</b></div>`:''}
+        ${loaders.length?`<div class="stat">المحمّل (Loader)<b>${loaders.map(esc).join(' / ')}</b></div>`:''}
+        <div class="stat">الصفحة<b><a href="https://modrinth.com/modpack/${esc(p.slug)}" target="_blank" rel="noopener">modrinth.com</a></b></div>
+      </div>
+      ${descSection('pdesc','شرح المودبات بالعربية',origDesc)}
+      <div class="sect">
+        <h3>تبعيات الحزمة — كل المودات داخلها <span class="tag">Relations</span>
+          <span class="relcount" id="relCount"></span>
+          <button class="btn sm primary" id="btnZipAll" title="تنزيل كل مودات الحزمة كملفات jar داخل ZIP واحد">تحميل كل المودات (ZIP)</button><button class="btn sm" id="btnTranslateAll" style="margin-inline-start:auto">ترجمة كل المودات للعربية</button>
+          <button class="btn sm" id="btnTxtAll">تنزيل القائمة TXT</button>
+          <button class="btn sm primary" id="btnPdf">تحميل تقرير PDF عربي</button>
+        </h3>
+        <div class="vsel" id="vselWrap"></div>
+        <div class="progressbar" id="relProg" style="display:none"><i style="width:0%"></i></div>
+        <div id="relWrap"><div class="spin"></div><div class="loadtxt">جاري جلب قائمة المودات…</div></div>
+      </div>
+    </div>`;
+  bindClose();
+  bindDescTranslate('pdesc',()=>origDesc);
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+  modal={kind:'mrpack',proj:p,rows:[],versions:null};
+  // قائمة الإصدارات
+  try{
+    let vs=getCached('mr_cache','vers:'+p.project_id,30*60e3);
+    if(!vs){vs=(await mrVersions(p.project_id)).map(v=>({version_number:v.version_number,dependencies:v.dependencies,loaders:v.loaders,game_versions:v.game_versions,files:(v.files||[]).map(x=>x.url).filter(Boolean)})).slice(0,120);setCached('mr_cache','vers:'+p.project_id,vs);}
+    modal.versions=vs;
+    if(vs.length){
+      const opts2=vs.map((v,i)=>`<option value="${i}">${esc(v.version_number)} — ${esc((v.loaders||[]).join(', '))}</option>`).join('');
+      $('#vselWrap').innerHTML='<span class="lbl">اختر إصدار الحزمة لعرض موداتها:</span><select id="vsel">'+opts2+'</select>'
+        +`<a class="btn sm primary" id="btnDlMrFile" href="${esc((vs[0].files&&vs[0].files[0])||'#')}" target="_blank" rel="noopener" download style="display:${vs[0].files&&vs[0].files.length?'':'none'}">تحميل ملف الحزمة (mrpack)</a>`;
+      $('#vsel').addEventListener('change',()=>renderMrVersionDeps(vs[+$('#vsel').value]));
+    }
+  }catch(e){$('#vselWrap').innerHTML='<span class="lbl" style="color:var(--warn)">تعذر جلب قائمة الإصدارات: '+esc(e.message)+'</span>';}
+  await renderMrVersionDeps(modal.versions&&modal.versions[0]?modal.versions[0]:null);
+  if(opts.autoTranslate){const b=$('#pdesc_btn');b&&b.click();}
+}
+function stripMd(s){
+  return String(s||'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[#*_`>~]/g,' ').replace(/\s+/g,' ').trim();
+}
+async function renderMrVersionDeps(v){
+  const w=$('#relWrap');
+  if(!v){w.innerHTML='<div class="loadtxt">لا توجد نسخ منشورة لهذه الحزمة</div>';return;}
+  w.innerHTML='<div class="spin"></div><div class="loadtxt">جاري جلب مودات الإصدار '+esc(v.version_number)+'…</div>';
+  $('#relCount').textContent='';
+  if(modal)modal.currentVersion=v.version_number;
+  const dlb=$('#btnDlMrFile');
+  if(dlb){const u=v.files&&v.files[0];dlb.href=u||'#';dlb.style.display=u?'':'none';}
+  const deps=(v.dependencies||[]).filter(d=>d.project_id);
+  const ids=[...new Set(deps.map(d=>d.project_id))];
+  try{
+    const projs=await mrProjectsByIds(ids);
+    const map={};projs.forEach(pr=>map[pr.project_id]=pr);
+    const rows=deps.map(d=>({proj:map[d.project_id],type:d.dependency_type})).filter(r=>r.proj);
+    rows.sort((a,b)=>(b.proj.downloads||0)-(a.proj.downloads||0));
+    modal.rows=rows.map(r=>({
+      title:r.proj.title,desc:r.proj.description||'',icon:r.proj.icon_url||'',
+      dl:r.proj.downloads||0,type:r.type,
+      link:'https://modrinth.com/mod/'+r.proj.slug,canDeps:true,proj:r.proj,arText:null,
+    }));
+    if(!modal.rows.length){
+      w.innerHTML=`<div class="note info">هذه الحزمة تسجّل ${deps.length?'':'صفر '}تبعيات مباشرة في هذا الإصدار — جرب إصداراً آخر من القائمة، أو الحزمة مصنوعة بأسلوب مدمج بالكامل.</div>`;
+      $('#relCount').textContent='0 مود';
+      return;
+    }
+    w.innerHTML=modal.rows.map((r,i)=>modRowHtml(r,i)).join('');
+    $('#relCount').textContent=modal.rows.length+' مود — إصدار '+v.version_number;
+  }catch(e){
+    w.innerHTML='<div class="note">تعذر جلب المودات: '+esc(e.message)+'</div>';
+  }
+}
+/* تبعيات مود Modrinth (كل الأنواع) */
+async function mrDepsGroups(projectId){
+  const c=getCached('mr_cache','deps:'+projectId,6*3600e3);if(c)return c;
+  const vs=await mrVersions(projectId);
+  if(!vs.length)return{required:[],optional:[],embedded:[],incompatible:[]};
+  const v=vs[0];
+  const deps=(v.dependencies||[]).filter(d=>d.project_id);
+  const ids=[...new Set(deps.map(d=>d.project_id))];
+  const projs=await mrProjectsByIds(ids);
+  const map={};projs.forEach(pr=>map[pr.project_id]=pr);
+  const groups={required:[],optional:[],embedded:[],incompatible:[]};
+  deps.forEach(d=>{const pr=map[d.project_id];if(pr&&groups[d.dependency_type])groups[d.dependency_type].push({slug:pr.slug,title:pr.title,icon:pr.icon_url,dl:pr.downloads});});
+  Object.keys(groups).forEach(k=>groups[k].sort((a,b)=>(b.dl||0)-(a.dl||0)));
+  setCached('mr_cache','deps:'+projectId,groups);
+  return groups;
+}
+function groupHtml(name,items,type){
+  const chips=items.length
+    ?items.map(p=>`<a class="pchip" href="https://modrinth.com/mod/${esc(p.slug)}" target="_blank" rel="noopener">${p.icon?`<img src="${esc(p.icon)}" alt="">`:'<span style="width:20px;height:20px;display:inline-block;border-radius:50%;background:var(--panel2)"></span>'}${esc(p.title)}</a>`).join('')
+    :'<span class="pchip none">لا يوجد</span>';
+  return `<div class="group g-${type}"><h4>${esc(name)} <span class="cnt">${items.length}</span></h4><div class="chips">${chips}</div></div>`;
+}
+async function openMrRelModal(proj){
+  relOpen=proj;
+  $('#relContent').innerHTML=`<div class="mhead">${proj.icon_url?`<img class="micon" src="${esc(proj.icon_url)}" alt="" onerror="this.style.display='none'">`:''}<div class="mi">
+    <h2>تبعيات المود: ${esc(proj.title)}</h2>
+    <div class="msub">علاقات هذا المود في أحدث إصدار له — <a href="https://modrinth.com/mod/${esc(proj.slug)}" target="_blank" rel="noopener">صفحة المود</a></div>
+  </div><button class="mclose" data-close="ovRel">&#10005;</button></div>
+  <div class="mbody"><div class="spin"></div><div class="loadtxt">جاري التحليل…</div></div>`;
+  $$('.overlay .mclose').forEach(b=>{if(b.closest('#ovRel'))b.addEventListener('click',()=>closeOverlay('ovRel'));});
+  openOverlay('ovRel');$('#ovRel').scrollTop=0;
+  try{
+    const g=await mrDepsGroups(proj.project_id);
+    const pdfBtn='<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn sm primary" id="btnRelPdf">تحميل تقرير PDF عربي للتبعيات</button></div>';
+    $('#relContent').querySelector('.mbody').innerHTML=pdfBtn+
+      groupHtml('مطلوبة (Required)',g.required,'required')
+      +groupHtml('اختيارية (Optional)',g.optional,'optional')
+      +groupHtml('مدمجة (Embedded)',g.embedded,'embedded')
+      +groupHtml('غير متوافقة (Incompatible)',g.incompatible,'incompatible');
+  }catch(e){
+    $('#relContent').querySelector('.mbody').innerHTML='<div class="note">تعذر جلب التبعيات: '+esc(e.message)+'</div>';
+  }
+}
+
+/* ============ مود مفرد Modrinth ============ */
+async function renderMrModModal(p,opts){
+  const srcBadge='<span class="badge mr">Modrinth</span>';
+  const origDesc=[p.description,stripMd(p.body).slice(0,2500)].filter(Boolean).join('\n\n').slice(0,3000);
+  $('#modalContent').innerHTML=
+    headHtml(p.icon_url,p.title,srcBadge,'',p.description)
+    +`<div class="mbody">
+      <div class="statrow">
+        <div class="stat">التحميلات<b>${fmtNum(p.downloads)}</b></div>
+        <div class="stat">النوع<b>${esc(TYPE_AR_KEY(p.project_type))}</b></div>
+        <div class="stat">الصفحة<b><a href="https://modrinth.com/mod/${esc(p.slug)}" target="_blank" rel="noopener">modrinth.com</a></b></div>
+      </div>
+      ${descSection('pdesc','شرح المود بالعربية',origDesc)}
+      <div class="sect"><h3>تبعيات هذا المود <span class="tag">Relations</span>
+        <button class="btn sm primary" id="btnModPdf" style="margin-inline-start:auto">تحميل تقرير PDF عربي</button></h3>
+        <div id="modDeps"><div class="spin"></div><div class="loadtxt">جاري جلب التبعيات…</div></div>
+      </div>
+    </div>`;
+  bindClose();
+  bindDescTranslate('pdesc',()=>origDesc);
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+  modal={kind:'mrmod',proj:p,rows:[]};
+  try{
+    const g=await mrDepsGroups(p.project_id);
+    $('#modDeps').innerHTML=
+      groupHtml('مطلوبة (Required)',g.required,'required')
+      +groupHtml('اختيارية (Optional)',g.optional,'optional')
+      +groupHtml('مدمجة (Embedded)',g.embedded,'embedded')
+      +groupHtml('غير متوافقة (Incompatible)',g.incompatible,'incompatible');
+  }catch(e){$('#modDeps').innerHTML='<div class="note">تعذر جلب التبعيات: '+esc(e.message)+'</div>';}
+  if(opts.autoTranslate){const b=$('#pdesc_btn');b&&b.click();}
+}
+function TYPE_AR_KEY(t){return{modpack:'مودبات',mod:'مود',plugin:'إضافة',resourcepack:'حزمة موارد',shader:'شيدر'}[t]||t;}
+
+/* ============ مودبات CurseForge ============ */
+async function renderCfPackModal(w,card){
+  const f=cfLatestFile(w.files);
+  const icon=w.thumb||'';
+  const srcBadge='<span class="badge cf">CurseForge</span>';
+  const origDesc=(w.description&&w.description.length>40?w.description:w.summary||'').slice(0,3000);
+  const siteUrl=cfPackUrl(w)||`https://www.curseforge.com/minecraft/modpacks/${card.slug}`;
+  const dlDirect=!!(f&&(f.dlUrl||f.url));
+  const dlHref=f?((f.dlUrl||f.url||(f.id?siteUrl+'/files/'+f.id:''))):'';
+  const dlRow=dlHref?`<div class="dlrow"><a class="btn primary" href="${esc(dlHref)}" target="_blank" rel="noopener" ${dlDirect?'download':''}>تحميل ملف الحزمة (${esc((f.name||'أحدث ملف').slice(0,44))})</a>${dlDirect?'':'<span class="hint">بدون مفتاح CurseForge الرسمي لا يتوفر رابط مباشر — يفتح الزر صفحة الملف في CurseForge، اضغط زر Download الأحمر فيها. إضافة المفتاح المجاني (دقيقتان) تتيح التحميل المباشر من الموقع.</span>'}</div>`:'';
+  $('#modalContent').innerHTML=
+    headHtml(icon,w.title,srcBadge,(w.authors&&w.authors[0]&&w.authors[0].username)||'',w.summary)
+    +`<div class="mbody">
+      <div class="statrow">
+        <div class="stat">التحميلات<b>${fmtNum(w.downloads.total)}</b></div>
+        ${w.downloads.monthly?`<div class="stat">تحميلات الشهر<b>${fmtNum(w.downloads.monthly)}</b></div>`:''}
+        ${f?`<div class="stat">أحدث ملف<b style="font-size:11.5px">${esc(f.name||'')}</b></div>`:''}
+        ${f&&f.versions&&f.versions.length?`<div class="stat">النسخ المدعومة<b style="font-size:11.5px">${esc(f.versions.slice(0,3).join('، '))}</b></div>`:''}
+        <div class="stat">الصفحة<b><a href="${esc(siteUrl)}" target="_blank" rel="noopener">curseforge.com</a></b></div>
+      </div>
+      ${dlRow}
+      ${descSection('pdesc','شرح المودبات بالعربية',origDesc)}
+      <div class="sect">
+        <h3>تبعيات الحزمة — كل المودات داخلها <span class="tag">Relations</span></h3>
+        <div class="note"><b>ملاحظة مهمة:</b> CurseForge لا يوفر قائمة مودات الحزم عبر أي واجهة مجانية — ارفع <b>ملف الحزمة zip</b> (الذي تنزّله من CurseForge Launcher) هنا ليقرأ الموقع <b>manifest.json</b> ويعرض كل المودات وشرحها العربي.</div>
+        <label class="zmini" id="zmini">
+          <input type="file" id="zipInputMini" accept=".zip" style="display:none">
+          اسحب ملف الحزمة هنا أو <b>اضغط للاختيار</b>
+        </label>
+      </div>
+    </div>`;
+  bindClose();
+  bindDescTranslate('pdesc',()=>origDesc);
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+  modal={kind:'cfpack',w,rows:[],slug:card.slug};
+  const zm=$('#zmini'),zmi=$('#zipInputMini');
+  ['dragenter','dragover'].forEach(ev=>zm.addEventListener(ev,e=>{e.preventDefault();zm.classList.add('hover');}));
+  ['dragleave','drop'].forEach(ev=>zm.addEventListener(ev,e=>{e.preventDefault();zm.classList.remove('hover');}));
+  zm.addEventListener('drop',e=>{const file=e.dataTransfer.files[0];if(file)handleZipFile(file);});
+  zmi.addEventListener('change',e=>{const file=e.target.files[0];if(file)handleZipFile(file);zmi.value='';});
+}
+/* مود مفرد CurseForge */
+async function renderCfModModal(w,slug){
+  const icon=w.thumb||'';
+  const srcBadge='<span class="badge cf">CurseForge</span>';
+  const origDesc=(w.description&&w.description.length>40?w.description:w.summary||'').slice(0,3000);
+  $('#modalContent').innerHTML=
+    headHtml(icon,w.title,srcBadge,(w.authors&&w.authors[0]&&w.authors[0].username)||'',w.summary)
+    +`<div class="mbody">
+      <div class="statrow">
+        <div class="stat">التحميلات<b>${fmtNum(w.downloads.total)}</b></div>
+        <div class="stat">الصفحة<b><a href="${cfModUrl(w.urls&&w.urls.curseforge||slug)}" target="_blank" rel="noopener">curseforge.com</a></b></div>
+      </div>
+      ${descSection('pdesc','شرح المود بالعربية',origDesc)}
+      <div class="sect"><h3>تبعيات هذا المود <span class="tag">Relations</span></h3>
+        <div class="note"><b>ملاحظة:</b> قائمة تبعيات المودات في CurseForge غير متاحة عبر واجهة مجانية (مغلقة رسمياً).
+        <br><a class="btn sm" style="margin-top:8px" href="${esc((w.urls&&w.urls.curseforge||cfModUrl(slug)))}/relations/dependencies" target="_blank" rel="noopener">فتح صفحة Relations في CurseForge</a></div>
+      </div>
+    </div>`;
+  bindClose();
+  bindDescTranslate('pdesc',()=>origDesc);
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+}
+
+/* ============ نوافذ ملفات الحزم ============ */
+async function openCfZipModal(man,modlist,filename){
+  const name=man.name||filename;
+  const loader=(man.minecraft&&man.minecraft.modLoaders&&man.minecraft.modLoaders[0]&&man.minecraft.modLoaders[0].id)||'';
+  const mcVer=(man.minecraft&&man.minecraft.version)||'';
+  const files=man.files||[];
+  let base=[];
+  if(modlist.length){
+    base=modlist.map(m=>({title:m.name||m.slug,slug:m.slug,desc:'',icon:'',dl:0,link:cfModUrl(m.slug),canDeps:true,cfSlug:m.slug}));
+  }else{
+    base=files.map(f=>({title:'مود رقم '+f.projectID,desc:'',icon:'',dl:0,link:'',canDeps:true,cfId:f.projectID,cfFileId:f.fileID,fileUrl:null}));
+  }
+  const srcBadge='<span class="badge cf">CurseForge</span>';
+  $('#modalContent').innerHTML=
+    headHtml('',name,srcBadge,man.author||'','من ملف الحزمة المرفوع: '+filename)
+    +`<div class="mbody">
+      <div class="statrow">
+        ${mcVer?`<div class="stat">نسخة ماين كرافت<b>${esc(mcVer)}</b></div>`:''}
+        ${loader?`<div class="stat">المحمّل<b>${esc(loader)}</b></div>`:''}
+        <div class="stat">عدد المودات<b>${base.length}</b></div>
+      </div>
+      ${modlist.length&&files.length&&modlist.length!==files.length?`<div class="note info">عدد المودات في modlist.html (${modlist.length}) يختلف عن manifest.json (${files.length}) — العرض مبني على modlist.html</div>`:''}
+      ${descSection('pdesc','شرح المودبات بالعربية',man.name?stripMd(man.name):'')}
+      <div class="sect">
+        <h3>مودات الحزمة وتبعياتها <span class="tag">Relations</span>
+          <span class="relcount" id="relCount"></span>
+          <button class="btn sm primary" id="btnZipAll" title="تنزيل كل مودات الحزمة كملفات jar داخل ZIP واحد">تحميل كل المودات (ZIP)</button><button class="btn sm" id="btnTranslateAll" style="margin-inline-start:auto">ترجمة كل المودات للعربية</button>
+          <button class="btn sm" id="btnTxtAll">تنزيل القائمة TXT</button>
+          <button class="btn sm primary" id="btnPdf">تحميل تقرير PDF عربي</button>
+        </h3>
+        <div class="progressbar" id="relProg" style="display:none"><i style="width:0%"></i></div>
+        <div id="relWrap">${base.map((r,i)=>modRowHtml(r,i)).join('')}</div>
+      </div>
+    </div>`;
+  bindClose();
+  bindDescTranslate('pdesc',()=>man.name?('مودبات باسم '+man.name+' اكتب شرحاً عاماً قصيراً بالعربية عن ما تعنيه هذه الحزمة إن كنت تعرفها، وإلا قل ذلك فقط'):'');
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+  modal={kind:'cfzip',rows:base.map(r=>({...r,arText:null})),meta:{name,author:man.author||'',mcVer,loader,src:filename}};
+  $('#relCount').textContent='جاري جلب التفاصيل…';
+  const prog=$('#relProg');prog.style.display='block';const bar=prog.querySelector('i');
+  // أولاً: CurseForge الرسمي (إن وُجد مفتاح) — دفعات سريعة من 50 موداً دفعة واحدة
+  if(SETTINGS.cfKey&&modal.rows.some(r=>r.cfId)){
+    try{
+      const ids=modal.rows.filter(r=>r.cfId).map(r=>r.cfId);
+      const mods=await cfModsByIds(ids);
+      const map={};(mods||[]).forEach(m=>{map[m.id]=m;});
+      modal.rows.forEach(r=>{
+        const m=r.cfId?map[r.cfId]:null;
+        if(!m)return;
+        r.info=cfModToWidget(m);
+        r.title=r.info.title;
+        r.icon=r.info.thumb||'';
+        r.desc=r.info.summary||'';
+        r.dl=r.info.downloads.total||0;
+        r.link=r.info.urls.curseforge||'';
+      });
+    }catch(e){toast('تعذر جلب التفاصيل من CurseForge الرسمي: '+esc(e.message),'info',5000);}
+  }
+  // ثانياً: CFWidget لمن بقي دون معلومات (أو الكل إن لم يوجد مفتاح)
+  const remaining=modal.rows.filter(r=>!r.info);
+  const done0=modal.rows.length-remaining.length;
+  bar.style.width=Math.round(done0/Math.max(modal.rows.length,1)*100)+'%';
+  await pool(remaining,2,async(r)=>{
+    try{
+      const info=await cfw(r.cfSlug?('minecraft/mc-mods/'+r.cfSlug):(''+r.cfId));
+      r.info=info;
+      if(!r.title||/^مود رقم/.test(r.title))r.title=info.title;
+      if(!r.icon&&info.thumb)r.icon=info.thumb;
+      if(!r.desc&&info.summary)r.desc=info.summary;
+      if(!r.dl&&info.downloads&&info.downloads.total)r.dl=info.downloads.total;
+      if(!r.link&&info.urls&&info.urls.curseforge)r.link=info.urls.curseforge;
+    }catch(e){r.err=e&&e.message;}
+  },(d,t)=>{bar.style.width=Math.round((done0+d)/Math.max(t+done0,1)*100)+'%';});
+  const w=$('#relWrap');
+  if(w&&modal){
+    w.innerHTML=modal.rows.map((r,i)=>modRowHtml(r,i)).join('');
+    const ok=modal.rows.filter(r=>r.info).length;
+    $('#relCount').textContent=ok+' مود — '+modal.rows.length+' إجمالي';
+    prog.style.display='none';
+    const fails=modal.rows.filter(r=>r.err);
+    if(fails.length)toast('تعذر جلب تفاصيل '+fails.length+' مود من CurseForge (قد تكون في قائمة المعالجة)','info',5000);
+  }
+}
+async function openMrpackModal(idx,filename){
+  const name=idx.name||filename;
+  const deps=idx.dependencies||{};
+  const files=idx.files||[];
+  const ids=[...new Set(files.map(f=>{const m=(f.downloads&&f.downloads[0]||'').match(/\/data\/([A-Za-z0-9]+)\//);return m?m[1]:null;}).filter(Boolean))];
+  let rows=[];
+  try{
+    const projs=await mrProjectsByIds(ids);
+    const map={};projs.forEach(p=>map[p.project_id]=p);
+    rows=files.map(f=>{
+      const m=(f.downloads&&f.downloads[0]||'').match(/\/data\/([A-Za-z0-9]+)\//);
+      const p=m?map[m[1]]:null;
+      return p?{
+        title:p.title,desc:p.description||'',icon:p.icon_url||'',dl:p.downloads||0,
+        link:'https://modrinth.com/mod/'+p.slug,canDeps:true,proj:p,arText:null,
+        fileUrl:(f.downloads&&f.downloads[0])||'',
+      }:{title:(f.path||'').split('/').pop(),desc:'ملف داخل الحزمة (غير موجود على Modrinth مباشرة)',icon:'',dl:0,link:'',canDeps:false,arText:null,fileUrl:(f.downloads&&f.downloads[0])||''};
+    });
+    rows.sort((a,b)=>(b.dl||0)-(a.dl||0));
+  }catch(e){
+    toast('تعذر جلب أسماء المودات من Modrinth: '+esc(e.message),'error');
+    rows=files.map(f=>({title:(f.path||'').split('/').pop(),desc:'',icon:'',dl:0,link:'',canDeps:false,arText:null,fileUrl:(f.downloads&&f.downloads[0])||''}));
+  }
+  const srcBadge='<span class="badge mr">Modrinth (.mrpack)</span>';
+  const loaderStr=Object.entries(deps).map(([k,v])=>k+': '+v).join(' | ');
+  $('#modalContent').innerHTML=
+    headHtml('',name,srcBadge,'','من ملف الحزمة المرفوع: '+filename)
+    +`<div class="mbody">
+      <div class="statrow">
+        <div class="stat">المتطلبات<b style="font-size:11.5px">${esc(loaderStr)}</b></div>
+        <div class="stat">عدد المودات<b>${rows.length}</b></div>
+      </div>
+      ${descSection('pdesc','شرح المودبات بالعربية','')}
+      <div class="sect">
+        <h3>مودات الحزمة وتبعياتها <span class="tag">Relations</span>
+          <span class="relcount" id="relCount">${rows.length} مود</span>
+          <button class="btn sm primary" id="btnZipAll" title="تنزيل كل مودات الحزمة كملفات jar داخل ZIP واحد">تحميل كل المودات (ZIP)</button><button class="btn sm" id="btnTranslateAll" style="margin-inline-start:auto">ترجمة كل المودات للعربية</button>
+          <button class="btn sm" id="btnTxtAll">تنزيل القائمة TXT</button>
+          <button class="btn sm primary" id="btnPdf">تحميل تقرير PDF عربي</button>
+        </h3>
+        <div id="relWrap">${rows.map((r,i)=>modRowHtml(r,i)).join('')}</div>
+      </div>
+    </div>`;
+  bindClose();
+  const origText=rows.slice(0,40).map(r=>r.title+' — '+(r.desc||'')).join('\n').slice(0,3000);
+  bindDescTranslate('pdesc',()=>origText);
+  openOverlay('ovMain');$('#ovMain').scrollTop=0;
+  modal={kind:'mrpackzip',rows,meta:{name,mcVer:loaderStr,src:filename}};
+}
+
+/* ============ أزرار الصفوف (ترجمة / تبعيات) ============ */
+$('#modalContent').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ract]');if(!b)return;
+  const i=+b.dataset.ri,r=modal&&modal.rows[i];if(!r)return;
+  if(b.dataset.ract==='ar'){
+    if(!SETTINGS.key){openSettings();toast('أدخل مفتاح Gemini API أولاً — مجاني بخطوات بسيطة','info',5000);return;}
+    b.disabled=true;b.textContent='جاري…';
+    const src=r.proj?(r.proj.description||r.proj.title):(r.info?(r.info.summary||r.info.title):r.title);
+    try{
+      const t=await geminiTranslate(src+' — اسم المود: '+(r.title||''));
+      r.arText=t;
+      const row=$(`[data-row="${i}"]`,$('#modalContent'));
+      if(row){const rar=$('.rar',row);rar.textContent=t;rar.classList.add('show');}
+      b.textContent='تم';
+    }catch(err){toast(esc(err.message||'فشلت الترجمة'),'error',6000);b.textContent='شرح بالعربي';}
+    b.disabled=false;
+  }
+  if(b.dataset.ract==='dl'){
+    b.disabled=true;
+    try{
+      let u=r.fileUrl;
+      if(!u&&r.proj)u=await mrLatestFileUrl(r.proj.project_id);
+      if(!u&&r.cfFileId&&SETTINGS.cfKey){const map=await cfFileUrls([r.cfFileId]);u=map[r.cfFileId]||null;}
+      if(u){triggerAnchor(u);b.textContent='تم';toast('بدأ تحميل: '+esc(r.title),'success',3500);}
+      else{toast('لا يوجد رابط تحميل لهذا المود'+((r.cfFileId||r.cfSlug)?' — مودات CurseForge تحتاج المفتاح الرسمي المجاني من الإعدادات':''),'info',6000);b.textContent='تحميل';}
+    }catch(e){toast('فشل التحميل: '+esc(e.message||'خطأ'),'error',5000);b.textContent='تحميل';}
+    b.disabled=false;
+  }
+  if(b.dataset.ract==='deps'){
+    if(r.proj)await openMrRelModal(r.proj);
+    else if(r.cfSlug||r.link){
+      $('#relContent').innerHTML=`<div class="mhead"><div class="mi"><h2>تبعيات المود: ${esc(r.title)}</h2>
+        <div class="msub">تبعيات مودات CurseForge غير متاحة عبر واجهة مجانية — افتح صفحة العلاقات من الموقع الرسمي</div></div>
+        <button class="mclose" data-close="ovRel">&#10005;</button></div>
+        <div class="mbody"><a class="btn primary" href="${esc((r.link||cfModUrl(r.cfSlug))+'/relations/dependencies')}" target="_blank" rel="noopener">فتح صفحة Relations في CurseForge</a></div>`;
+      $$('.overlay .mclose').forEach(bb=>{if(bb.closest('#ovRel'))bb.addEventListener('click',()=>closeOverlay('ovRel'));});
+      openOverlay('ovRel');
+    }else toast('لا يوجد رابط لهذا المود','info');
+  }
+});
+/* ترجمة الكل */
+$('#modalContent').addEventListener('click',async e=>{
+  const b=e.target.closest('#btnTranslateAll');if(!b)return;
+  if(!modal||!modal.rows.length){toast('لا توجد مودات مترجَمة في هذه النافذة','info');return;}
+  if(!SETTINGS.key){openSettings();toast('أدخل مفتاح Gemini API أولاً — مجاني بخطوات بسيطة','info',5000);return;}
+  const rows=modal.rows.filter(r=>(r.proj&&r.proj.description)||r.desc||r.title);
+  const todo=rows.filter(r=>!r.arText);
+  if(!todo.length){toast('كل المودات مترجمة بالفعل','success');return;}
+  b.disabled=true;
+  const prog=$('#relProg');if(prog){prog.style.display='block';prog.querySelector('i').style.width='0%';}
+  await pool(todo,2,async r=>{
+    const i=modal.rows.indexOf(r);
+    try{
+      const src=r.proj?(r.proj.description||r.proj.title):(r.info?(r.info.summary||r.info.title):r.title);
+      r.arText=await geminiTranslate(src+' — اسم المود: '+(r.title||''));
+      const row=$(`[data-row="${i}"]`,$('#modalContent'));
+      if(row){const rar=$('.rar',row);rar.textContent=r.arText;rar.classList.add('show');}
+    }catch(err){r.arErr=err.message;}
+  },(d,t)=>{b.textContent=`ترجمة ${d}/${t}`;if(prog)prog.querySelector('i').style.width=Math.round(d/t*100)+'%';});
+  const fails=todo.filter(r=>r.arErr&&!r.arText).length;
+  b.disabled=false;b.textContent='ترجمة كل المودات للعربية';
+  if(prog)prog.style.display='none';
+  if(fails)toast('نجحت الترجمة مع فشل '+fails+' مود (غالباً انتهت الحصة المؤقتة)','info',6000);
+  else toast('تمت ترجمة '+todo.length+' مود بنجاح','success');
+});
+
+/* ============ محرك PDF مدمج — يعمل دون إنترنت ودون أي مكتبة خارجية ============ */
+function dataUrlToJpegBytes(dataUrl){
+  const b64=String(dataUrl).split(',')[1]||'';
+  const bin=atob(b64);const u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  return u8;
+}
+/* يكتب ملف PDF حقيقياً (صفحات JPEG مضغوطة DCTDecode) بمقاس A4 دون أي مكتبة */
+function buildPdfBytes(pages){
+  const enc=new TextEncoder();const chunks=[];let len=0;
+  const add=x=>{const b=(typeof x==='string')?enc.encode(x):x;chunks.push(b);len+=b.length;};
+  const offsets=[0]; /* العنصر 0 محجوز — إزاحة كل كائن توضع في موضع رقمه */
+  add('%PDF-1.4\n');
+  const n=pages.length;
+  const kids=Array.from({length:n},(_,i)=>(3+i*3)+' 0 R').join(' ');
+  offsets.push(len);add('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets.push(len);add('2 0 obj\n<< /Type /Pages /Kids ['+kids+'] /Count '+n+' >>\nendobj\n');
+  pages.forEach((p,i)=>{
+    const pno=3+i*3,cno=pno+1,ino=pno+2;
+    offsets.push(len);add(pno+' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im'+i+' '+ino+' 0 R >> >> /Contents '+cno+' 0 R >>\nendobj\n');
+    const cs='q\n595.28 0 0 841.89 0 0 cm\n/Im'+i+' Do\nQ\n';
+    offsets.push(len);add(cno+' 0 obj\n<< /Length '+cs.length+' >>\nstream\n'+cs+'endstream\nendobj\n');
+    offsets.push(len);add(ino+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.bytes.length+' >>\nstream\n');
+    add(p.bytes);add('\nendstream\nendobj\n');
+  });
+  const xrefPos=len,total=3+n*3; /* الكائنات: 0 محجوز + 1 فهرس + 2 شجرة + لكل صفحة 3 كائنات */
+  let xref='xref\n0 '+total+'\n0000000000 65535 f \n';
+  for(let i=1;i<total;i++)xref+=String(offsets[i]||0).padStart(10,'0')+' 00000 n \n';
+  add(xref);
+  add('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF');
+  const out=new Uint8Array(len);let o=0;
+  for(const c of chunks){out.set(c,o);o+=c.length;}
+  return out;
+}
+/* يحوّل عنصر HTML إلى صورة عبر html2canvas (يتطلب اتصالاً) — يُرجع null عند فشله ليتولى الرسّام المدمج المهمة */
+async function renderPageCanvas(pageEl,scale){
+  if(!window.html2canvas)return null;
+  scale=scale||2;
+  try{
+    const w=pageEl.offsetWidth,h=pageEl.offsetHeight;
+    const canvas=await html2canvas(pageEl,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    if(!canvas||!canvas.width)return null;
+    return {bytes:dataUrlToJpegBytes(canvas.toDataURL('image/jpeg',0.92)),w:canvas.width,h:canvas.height};
+  }catch(e){return null;}
+}
+/* يبني PDF من قائمة صفحات وينزّله — يحاول عرض الصفحات عبر html2canvas أولاً، وإن لم تُحمّل أو فشل يرسم الصفحات مباشرة بالرسّام المدمج (دون إنترنت) */
+async function pagesToPdfDownload(pageEls,fname,scale,painter){
+  let pages=[];
+  if(window.html2canvas&&pageEls&&pageEls.length){
+    let ok=true;
+    for(const el of pageEls){
+      const p=await renderPageCanvas(el,scale);
+      if(!p){ok=false;break;}
+      pages.push(p);
+    }
+    if(ok)window.__pdfMode='html2canvas';
+  }else window.__pdfMode='builtin';
+  if(pages.length!==pageEls.length){
+    if(!painter)throw new Error('تعذر عرض صفحات التقرير — أعد تحميل الصفحة مع اتصال إنترنت ثم أعد المحاولة');
+    pages=await painter(scale||2);
+    window.__pdfMode='builtin';
+  }
+  if(!pages.length)throw new Error('لا توجد صفحات للتوليد');
+  const bytes=buildPdfBytes(pages);
+  window.__lastPdfBytes=bytes;
+  const blob=new Blob([bytes],{type:'application/pdf'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=fname;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},8000);
+  return bytes.length;
+}
+
+/* ===== الرسّام المدمج: يرسم صفحات PDF مباشرة على canvas بأخط مطاطية للعربية — يعمل دون إنترنت ودون أي مكتبة ===== */
+const PDF_FONT="'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif";
+function pdfFont(weight,size){return weight+' '+size+'px '+PDF_FONT;}
+function pdfNewPage(scale,dark){
+  const c=document.createElement('canvas');
+  c.width=Math.round(794*scale);c.height=Math.round(1123*scale);
+  const ctx=c.getContext('2d');
+  ctx.scale(scale,scale);
+  try{ctx.direction='rtl';}catch(e){}
+  ctx.textAlign='right';ctx.textBaseline='alphabetic';
+  ctx.fillStyle=dark?'#0b1020':'#ffffff';ctx.fillRect(0,0,794,1123);
+  return{c,ctx};
+}
+function pdfWrap(ctx,text,maxW){
+  const out=[];const paras=String(text||'').split(/\n/);
+  for(const p of paras){
+    const words=p.split(/\s+/).filter(Boolean);
+    if(!words.length){out.push('');continue;}
+    let line='';
+    for(const w of words){
+      const t=line?line+' '+w:w;
+      if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;
+    }
+    if(line)out.push(line);
+  }
+  return out;
+}
+function pdfEllipsize(ctx,t,maxW){
+  t=String(t||'');
+  if(ctx.measureText(t).width<=maxW)return t;
+  while(t.length>4&&ctx.measureText(t+'…').width>maxW)t=t.slice(0,-1);
+  return t+'…';
+}
+function pdfRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function pdfDrawLines(ctx,lines,x,y,lineH,align){ctx.textAlign=align||'right';for(const ln of lines){if(ln)ctx.fillText(ln,x,y);y+=lineH;}return y;}
+
+/* --- رسّام تقرير التبعيات --- */
+function pdfReportCover(scale,d,dateStr){
+  const {c,ctx}=pdfNewPage(scale,true);
+  const W=794,H=1123;
+  ctx.fillStyle='#10b981';ctx.fillRect(40,44,110,4);
+  try{ctx.direction='ltr';}catch(e){}
+  ctx.font=pdfFont('700',14);ctx.fillStyle='#34d399';ctx.textAlign='left';
+  ctx.fillText('Minecraft Modpack Relations',40,82);
+  try{ctx.direction='rtl';}catch(e){}
+  ctx.textAlign='right';
+  ctx.font=pdfFont('400',12.5);ctx.fillStyle='#93a4bd';
+  ctx.fillText('تقرير التبعيات — Relations Report',W-40,82);
+  ctx.font=pdfFont('800',36);ctx.fillStyle='#e6edf7';
+  ctx.fillText('تقرير التبعيات (Relations)',W-40,168);
+  ctx.font=pdfFont('700',23);ctx.fillStyle='#34d399';
+  ctx.fillText(pdfEllipsize(ctx,d.title||'',W-80),W-40,206);
+  if(d.version){ctx.font=pdfFont('400',13);ctx.fillStyle='#93a4bd';ctx.fillText('الإصدار المعروض: '+d.version,W-40,234);}
+  const meta=d.meta||[];
+  let y=266;
+  if(meta.length){
+    const boxH=meta.length*30+16;
+    ctx.fillStyle='#111a30';pdfRR(ctx,40,y,W-80,boxH,10);ctx.fill();
+    ctx.strokeStyle='rgba(148,163,184,.28)';ctx.lineWidth=1;ctx.stroke();
+    let yy=y+24;
+    for(const m of meta){
+      ctx.font=pdfFont('700',13);ctx.fillStyle='#e6edf7';ctx.textAlign='right';
+      ctx.fillText(m[0],W-58,yy);
+      try{ctx.direction='ltr';}catch(e){}
+      ctx.font=pdfFont('400',11.5);ctx.fillStyle='#8fa3c0';ctx.textAlign='left';
+      ctx.fillText(pdfEllipsize(ctx,m[1],W-260),58,yy);
+      try{ctx.direction='rtl';}catch(e){}
+      yy+=30;
+    }
+    y+=boxH+26;
+  }
+  const total=d.groups.reduce((s,g)=>s+g.items.length,0);
+  ctx.fillStyle='#111a30';pdfRR(ctx,40,y,W-80,120,10);ctx.fill();
+  ctx.strokeStyle='rgba(52,211,153,.4)';ctx.stroke();
+  ctx.font=pdfFont('800',42);ctx.fillStyle='#34d399';ctx.textAlign='center';
+  ctx.fillText(String(total),W/2,y+58);
+  ctx.font=pdfFont('600',14);ctx.fillStyle='#a7f3d0';
+  ctx.fillText('إجمالي المودات المسجّلة في هذا التقرير',W/2,y+92);
+  y+=150;
+  let x=W-40;
+  const cnt={};d.groups.forEach(g=>{cnt[g.type]=g.items.length;});
+  const chips=[['required','#34d399'],['optional','#fbbf24'],['embedded','#7dd3fc'],['incompatible','#f87171']];
+  ctx.textAlign='right';
+  for(const [t,col] of chips){
+    if(!cnt[t])continue;
+    const lbl=TYPE_AR[t]+' ('+cnt[t]+')';
+    ctx.font=pdfFont('600',12);
+    const w=ctx.measureText(lbl).width+26;
+    ctx.fillStyle='rgba(255,255,255,.05)';pdfRR(ctx,x-w,y,w,32,8);ctx.fill();
+    ctx.strokeStyle=col;ctx.stroke();
+    ctx.fillStyle=col;ctx.fillText(lbl,x-w/2,y+21);ctx.textAlign='center';
+    x-=w+10;ctx.textAlign='right';
+  }
+  ctx.font=pdfFont('400',12);ctx.fillStyle='#7c8db0';ctx.textAlign='right';
+  ctx.fillText('تاريخ التوليد: '+dateStr,W-40,H-64);
+  ctx.font=pdfFont('400',11);ctx.fillStyle='#5b6c8f';ctx.textAlign='left';
+  try{ctx.direction='ltr';}catch(e){}
+  ctx.fillText('Generated by Minecraft Modpack Relations (offline built-in engine)',40,H-64);
+  try{ctx.direction='rtl';}catch(e){}
+  return {bytes:dataUrlToJpegBytes(c.toDataURL('image/jpeg',0.92)),w:c.width,h:c.height};
+}
+function pdfReportList(scale,d,g,rows,pageIndex,total,dateStr){
+  const {c,ctx}=pdfNewPage(scale,false);
+  const W=794,H=1123;
+  let y=56;
+  ctx.font=pdfFont('800',16);ctx.fillStyle='#0f172a';ctx.textAlign='right';
+  ctx.fillText(pdfEllipsize(ctx,d.title||'',W-260),W-40,y);
+  ctx.font=pdfFont('700',12.5);ctx.fillStyle='#059669';
+  ctx.fillText(g.label+' ('+rows.length+')',W-40,y+22);
+  try{ctx.direction='ltr';}catch(e){}
+  ctx.font=pdfFont('400',10);ctx.fillStyle='#9ca3af';ctx.textAlign='left';
+  ctx.fillText('Modpack Relations Report — '+dateStr,40,y+20);
+  try{ctx.direction='rtl';}catch(e){}
+  y+=38;
+  ctx.fillStyle='#10b981';ctx.fillRect(40,y,W-80,2);y+=16;
+  const tCol={required:'#059669',optional:'#b45309',embedded:'#0369a1',incompatible:'#b91c1c'};
+  for(const r of rows){
+    const need=(r.ar?60:0)+(r.link?16:0)+42;
+    if(y+need>H-64)break;
+    ctx.font=pdfFont('700',13.5);ctx.fillStyle='#111827';ctx.textAlign='right';
+    ctx.fillText(pdfEllipsize(ctx,r.title||'',W-150),W-140,y+8);
+    if(r.type&&TYPE_AR[r.type]){
+      ctx.font=pdfFont('700',10);ctx.fillStyle=tCol[r.type]||'#6b7280';
+      ctx.fillText(TYPE_AR[r.type],W-40,y+8);
+    }
+    y+=24;
+    if(r.link){
+      try{ctx.direction='ltr';}catch(e){}
+      ctx.font=pdfFont('400',9.5);ctx.fillStyle='#6b7280';ctx.textAlign='left';
+      ctx.fillText(pdfEllipsize(ctx,r.link,W-90),44,y);y+=15;
+      try{ctx.direction='rtl';}catch(e){}
+    }
+    if(r.ar){
+      ctx.font=pdfFont('400',11);ctx.fillStyle='#334155';
+      const lines=pdfWrap(ctx,r.ar,W-110);
+      const bh=lines.length*17+14;
+      ctx.fillStyle='#f1f5f9';pdfRR(ctx,40,y-6,W-80,bh,8);ctx.fill();
+      ctx.fillStyle='#334155';
+      let yy=y+10;
+      for(const ln of lines){ctx.fillText(ln,W-52,yy);yy+=17;}
+      y+=bh+2;
+    }
+    y+=8;
+    ctx.strokeStyle='#f3f4f6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(W-40,y);ctx.stroke();y+=13;
+  }
+  ctx.font=pdfFont('400',10);ctx.fillStyle='#9ca3af';
+  ctx.strokeStyle='#e5e7eb';ctx.beginPath();ctx.moveTo(40,H-44);ctx.lineTo(W-40,H-44);ctx.stroke();
+  ctx.textAlign='right';ctx.fillText('تقرير التبعيات — علاقات المودات',W-40,H-24);
+  ctx.textAlign='left';try{ctx.direction='ltr';}catch(e){}
+  ctx.fillText('Page '+(pageIndex+1)+' / '+total,40,H-24);
+  try{ctx.direction='rtl';}catch(e){}
+  return {bytes:dataUrlToJpegBytes(c.toDataURL('image/jpeg',0.92)),w:c.width,h:c.height};
+}
+async function paintReportPages(scale){
+  const d=window.__pdfReportData;
+  if(!d)throw new Error('بيانات التقرير غير جاهزة');
+  const dateStr=window.__pdfReportDate||'';
+  const rowH=r=>(r.ar?70:26)+(r.link?15:0);
+  /* تقسيم الصفوف على صفحات أولاً لمعرفة العدد الإجمالي */
+  const sets=[];
+  for(const g of d.groups){
+    if(!g.items.length)continue;
+    let buf=[],h=0;
+    const flush=()=>{if(buf.length){sets.push({g,rows:buf});buf=[];h=0;}};
+    for(const r of g.items){if(h+rowH(r)>1000)flush();buf.push(r);h+=rowH(r);}
+    flush();
+  }
+  if(!sets.length&&d.groups.every(g=>!g.items.length))sets.push({g:d.groups[0]||{label:'المودات',items:[]},rows:[]});
+  const total=sets.length+1;
+  const pages=[pdfReportCover(scale,d,dateStr)];
+  sets.forEach((s,idx)=>pages.push(pdfReportList(scale,d,s.g,s.rows,idx+1,total,dateStr)));
+  return pages;
+}
+/* --- رسّام دليل الاستخدام --- */
+function guideBlockModelOf(el){
+  const cls=el.className||'';
+  const q=s=>el.querySelector(s);
+  if(cls.includes('gintro'))return null;
+  if(cls.includes('gsec'))return{k:'sec',tag:(q('.gsec-tag')||{textContent:''}).textContent,title:(q('.gsec-title')||{textContent:''}).textContent};
+  if(cls.includes('gbody-text'))return{k:'text',t:el.textContent.trim()};
+  if(cls.includes('gcard')){
+    const nEl=q('h4 .n');const n=nEl?nEl.textContent:'';
+    const h4=q('h4');
+    return{k:'card',n:n,title:h4?h4.textContent.replace(n,'').trim():'',t:(q('p')||el).textContent.trim()};
+  }
+  if(cls.includes('gchips'))return{k:'chips',items:$$('.gchip',el).map(x=>({t:(x.querySelector('.t')||{textContent:''}).textContent,d:(x.querySelector('.d')||{textContent:''}).textContent}))};
+  if(cls.includes('gwarn'))return{k:'note',warn:true,t:el.textContent.trim()};
+  if(cls.includes('gtip'))return{k:'note',warn:false,t:el.textContent.trim()};
+  if(cls.includes('gcodebox')){const l=q('.lbl');return{k:'code',lbl:l?l.textContent:'',t:l?el.textContent.replace(l.textContent,'').trim():el.textContent.trim()};}
+  if(cls.includes('gend'))return{k:'end',title:(q('h3')||{textContent:''}).textContent,t:(q('p')||{textContent:''}).textContent};
+  return {k:'text',t:el.textContent.trim()};
+}
+async function paintGuidePages(scale,blocks){
+  const {c:probeC,ctx:probe}=pdfNewPage(scale||2,false);
+  const W=794,CW=W-92;
+  const BUDGET=1123-36-58-14;
+  const measure=b=>{
+    switch(b.k){
+      case 'sec':{probe.font=pdfFont('700',16);const tl=pdfWrap(probe,b.title,CW-8);return 34+tl.length*26+16;}
+      case 'text':{probe.font=pdfFont('400',11.5);return pdfWrap(probe,b.t,CW).length*20+11;}
+      case 'card':{probe.font=pdfFont('400',11);const pl=pdfWrap(probe,b.t,CW-28);return 26+pl.length*19+18;}
+      case 'chips':{
+        let rows=0;
+        for(let i=0;i<b.items.length;i+=2){
+          const pair=b.items.slice(i,i+2);let mh=0;
+          for(const it of pair){probe.font=pdfFont('400',10.5);mh=Math.max(mh,pdfWrap(probe,it.d,CW/2-34).length*17+30);}
+          rows+=mh+10;
+        }
+        return rows+4;
+      }
+      case 'note':{probe.font=pdfFont('400',11.5);return pdfWrap(probe,b.t,CW-30).length*20+24;}
+      case 'code':{probe.font=pdfFont('400',9.5);const lbl=b.lbl?18:0;return lbl+pdfWrap(probe,b.t,CW-28).length*15+26;}
+      case 'end':{probe.font=pdfFont('400',11);const tl=pdfWrap(probe,b.t,CW-60);return 40+tl.length*19+40;}
+      default:return 40;
+    }
+  };
+  const items=blocks.map(guideBlockModelOf).filter(Boolean).map(b=>({b,h:measure(b)}));
+  const sets=[];let cur=[],curH=0;
+  const flush=()=>{if(cur.length){sets.push(cur);cur=[];curH=0;}};
+  for(let i=0;i<items.length;i++){
+    const it=items[i];
+    let need=it.h;
+    if(it.b.k==='sec'&&items[i+1])need+=items[i+1].h;
+    if(curH+need>BUDGET&&cur.length)flush();
+    cur.push(it);curH+=it.h;
+  }
+  flush();
+  const pages=[];const total=sets.length;
+  for(let pi=0;pi<total;pi++){
+    const {c,ctx}=pdfNewPage(scale||2,false);
+    let y=52;
+    if(pi===0){
+      ctx.font=pdfFont('800',22);ctx.fillStyle='#065f46';ctx.textAlign='right';
+      ctx.fillText('دليل موقع علاقات المودات',W-46,y);y+=24;
+      try{ctx.direction='ltr';}catch(e){}
+      ctx.font=pdfFont('400',10.5);ctx.fillStyle='#475569';ctx.textAlign='left';
+      ctx.fillText('Minecraft Modpack Relations — Official Usage Guide',46,y);y+=6;
+      try{ctx.direction='rtl';}catch(e){}
+      ctx.textAlign='right';
+      ctx.font=pdfFont('400',10.5);ctx.fillStyle='#64748b';
+      ctx.fillText('الإصدار v'+APP_VERSION+' · ديسمبر 2026 · ملف HTML واحد يعمل في المتصفح مباشرة',W-46,y+12);y+=20;
+      ctx.fillStyle='#10b981';ctx.fillRect(46,y,W-92,2.5);y+=20;
+    }
+    for(const it of sets[pi]){
+      if(y+it.h>1080)break;
+      const b=it.b;
+      switch(b.k){
+        case 'sec':{
+          ctx.font=pdfFont('700',10);ctx.fillStyle='#047857';ctx.textAlign='right';
+          const tw=ctx.measureText(b.tag).width+22;
+          ctx.fillStyle='#ecfdf5';pdfRR(ctx,W-46-tw,y-2,tw,20,10);ctx.fill();
+          ctx.strokeStyle='#6ee7b7';ctx.stroke();
+          ctx.fillStyle='#047857';ctx.fillText(b.tag,W-46-tw/2,y+13);
+          y+=30;
+          ctx.font=pdfFont('700',16);ctx.fillStyle='#0f172a';
+          const tl=pdfWrap(ctx,b.title,CW-8);
+          for(const ln of tl){ctx.fillText(ln,W-46,y);y+=26;}
+          y+=4;
+          ctx.fillStyle='#d1fae5';ctx.fillRect(46,y,CW,1.5);y+=16;
+          break;
+        }
+        case 'text':{
+          ctx.font=pdfFont('400',11.5);ctx.fillStyle='#334155';
+          y=pdfDrawLines(ctx,pdfWrap(ctx,b.t,CW),W-46,y+14,20)+7;
+          break;
+        }
+        case 'card':{
+          ctx.fillStyle='#f8fafc';pdfRR(ctx,46,y,CW,it.h-9,9);ctx.fill();
+          ctx.strokeStyle='#e2e8f0';ctx.stroke();
+          let yy=y+22;
+          if(b.n){
+            ctx.fillStyle='#ecfdf5';pdfRR(ctx,W-46-24,yy-14,24,24,7);ctx.fill();
+            ctx.strokeStyle='#6ee7b7';ctx.stroke();
+            ctx.font=pdfFont('700',11.5);ctx.fillStyle='#047857';ctx.textAlign='center';
+            ctx.fillText(b.n,W-46-12,yy+3);ctx.textAlign='right';
+          }
+          ctx.font=pdfFont('700',12.5);ctx.fillStyle='#0f172a';
+          ctx.fillText(pdfEllipsize(ctx,b.title,CW-44),W-78,yy);yy+=22;
+          ctx.font=pdfFont('400',11);ctx.fillStyle='#475569';
+          for(const ln of pdfWrap(ctx,b.t,CW-28)){ctx.fillText(ln,W-60,yy);yy+=19;}
+          y+=it.h;
+          break;
+        }
+        case 'chips':{
+          y+=6;
+          for(let i=0;i<b.items.length;i+=2){
+            const pair=b.items.slice(i,i+2);
+            const cw=(CW-10)/2;let mh=0;
+            const metrics=pair.map(p=>{
+              ctx.font=pdfFont('400',10.5);
+              const dl=pdfWrap(ctx,p.d,cw-24);
+              mh=Math.max(mh,dl.length*17+30);
+              return{p,dl};
+            });
+            for(let j=0;j<metrics.length;j++){
+              const x1=46+(CW+10)/2*(1-j)-cw*j*0;
+              const rx=j===0?46+CW-cw:46;
+              ctx.fillStyle='#f8fafc';pdfRR(ctx,rx,y,cw,mh-10,11);ctx.fill();
+              ctx.strokeStyle='#e2e8f0';ctx.stroke();
+              ctx.font=pdfFont('700',11.5);ctx.fillStyle='#0f172a';ctx.textAlign='right';
+              ctx.fillText(pdfEllipsize(ctx,metrics[j].p.t,cw-24),rx+cw-14,y+20);
+              ctx.font=pdfFont('400',10.5);ctx.fillStyle='#475569';
+              let yy=y+38;
+              for(const ln of metrics[j].dl){ctx.fillText(ln,rx+cw-14,yy);yy+=17;}
+            }
+            y+=mh;
+          }
+          y+=4;
+          break;
+        }
+        case 'note':{
+          ctx.fillStyle=b.warn?'#fffbeb':'#ecfdf5';
+          pdfRR(ctx,46,y,CW,it.h-10,10);ctx.fill();
+          ctx.fillStyle=b.warn?'#f59e0b':'#10b981';ctx.fillRect(46,y,3,it.h-10);
+          ctx.font=pdfFont('400',11.5);ctx.fillStyle=b.warn?'#92400e':'#065f46';
+          let yy=y+20;
+          for(const ln of pdfWrap(ctx,b.t,CW-30)){ctx.fillText(ln,W-60,yy);yy+=20;}
+          y+=it.h;
+          break;
+        }
+        case 'code':{
+          if(b.lbl){
+            ctx.font=pdfFont('400',11);ctx.fillStyle='#64748b';ctx.textAlign='right';
+            ctx.fillText(b.lbl,W-46,y+12);y+=20;
+          }
+          ctx.font=pdfFont('400',9.5);
+          const lines=pdfWrap(ctx,b.t,CW-28);
+          const bh=lines.length*15+20;
+          ctx.fillStyle='#f1f5f9';pdfRR(ctx,46,y,CW,bh,10);ctx.fill();
+          ctx.strokeStyle='#cbd5e1';ctx.stroke();
+          try{ctx.direction='ltr';}catch(e){}
+          ctx.fillStyle='#0f172a';ctx.textAlign='left';
+          let yy=y+18;
+          for(const ln of lines){ctx.fillText(ln,60,yy);yy+=15;}
+          try{ctx.direction='rtl';}catch(e){}
+          ctx.textAlign='right';
+          y+=bh+10;
+          break;
+        }
+        case 'end':{
+          ctx.fillStyle='#f8fafc';pdfRR(ctx,46,y,CW,it.h-16,14);ctx.fill();
+          ctx.strokeStyle='#d1fae5';ctx.stroke();
+          ctx.font=pdfFont('700',14);ctx.fillStyle='#0f172a';ctx.textAlign='center';
+          ctx.fillText(pdfEllipsize(ctx,b.title,CW-60),W/2,y+30);
+          ctx.font=pdfFont('400',11);ctx.fillStyle='#475569';
+          let yy=y+56;
+          for(const ln of pdfWrap(ctx,b.t,CW-60)){ctx.fillText(ln,W/2,yy);yy+=19;}
+          ctx.textAlign='right';
+          y+=it.h;
+          break;
+        }
+      }
+    }
+    ctx.font=pdfFont('400',9.5);ctx.fillStyle='#94a3b8';
+    ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(40,1088);ctx.lineTo(W-40,1088);ctx.stroke();
+    ctx.textAlign='right';ctx.fillText('دليل الاستخدام — موقع علاقات المودات',W-40,1104);
+    ctx.textAlign='left';
+    ctx.fillText('صفحة '+(pi+1)+' من '+total,40,1104);
+    pages.push({bytes:dataUrlToJpegBytes(c.toDataURL('image/jpeg',0.92)),w:c.width,h:c.height});
+  }
+  return pages;
+}
+
+/* ============ تصدير تقرير PDF عربي للتبعيات + قائمة TXT ============ */
+function arBoxText(){
+  const b=$('#pdesc_box');
+  return (b&&!b.classList.contains('empty'))?b.textContent.trim():'';
+}
+function reportRowsData(){
+  const rows=(modal&&modal.rows)||[];
+  const hasTypes=rows.some(r=>r.type);
+  return hasTypes
+    ?TYPE_ORDER.map(t=>({type:t,label:TYPE_AR[t],items:rows.filter(r=>r.type===t)}))
+    :[{type:'plain',label:'مودات الحزمة',items:rows.slice()}];
+}
+async function buildReportData(kind){
+  if(kind==='rel'&&relOpen){
+    const g=await mrDepsGroups(relOpen.project_id);
+    return{title:relOpen.title,kindLabel:'مود — Modrinth',link:'https://modrinth.com/mod/'+relOpen.slug,version:'',packAr:'',note:'',
+      meta:[['المصدر','Modrinth'],['التحميلات',fmtNum(relOpen.downloads)]],
+      groups:TYPE_ORDER.map(t=>({type:t,label:'تبعيات '+TYPE_AR[t],items:g[t].map(p=>({title:p.title,link:'https://modrinth.com/mod/'+p.slug,dl:p.dl||0,ar:''}))}))};
+  }
+  if(modal&&modal.kind==='mrmod'){
+    const p=modal.proj;const g=await mrDepsGroups(p.project_id);
+    return{title:p.title,kindLabel:'مود — Modrinth',link:'https://modrinth.com/mod/'+p.slug,version:'',
+      packAr:arBoxText(),note:'',
+      meta:[['المصدر','Modrinth'],['التحميلات',fmtNum(p.downloads)]],
+      groups:TYPE_ORDER.map(t=>({type:t,label:'تبعيات '+TYPE_AR[t],items:g[t].map(x=>({title:x.title,link:'https://modrinth.com/mod/'+x.slug,dl:x.dl||0,ar:''}))}))};
+  }
+  if(!modal||!modal.rows.length)return null;
+  const mr=modal.kind==='mrpack';
+  const p=mr?modal.proj:null;
+  const meta=[];
+  if(mr){
+    meta.push(['المصدر','Modrinth'],['التحميلات',fmtNum(p.downloads)]);
+    if(modal.currentVersion)meta.push(['الإصدار المعروض',modal.currentVersion]);
+    meta.push(['رابط الحزمة','https://modrinth.com/modpack/'+p.slug]);
+  }else{
+    const m=modal.meta||{};
+    meta.push(['المصدر','CurseForge — من ملف الحزمة المرفوع']);
+    if(m.name)meta.push(['اسم الحزمة',m.name]);
+    if(m.src)meta.push(['الملف المرفوع',m.src]);
+    if(m.author)meta.push(['المؤلف',m.author]);
+    if(m.mcVer)meta.push(['نسخة ماين كرافت',m.mcVer]);
+    if(m.loader)meta.push(['المحمل',m.loader]);
+  }
+  return{
+    title:p?p.title:((modal.meta&&modal.meta.name)||'حزمة مودبات'),
+    kindLabel:mr?'مودبات — Modrinth':'مودبات — CurseForge (zip)',
+    link:mr?('https://modrinth.com/modpack/'+p.slug):'',
+    version:modal.currentVersion||'',
+    meta,packAr:arBoxText(),
+    note:mr?'':'قائمة مودات CurseForge مقروءة من ملف الحزمة (manifest.json) المرفوع — CurseForge لا ينشر قوائم مودات حزمه عبر الـ API.',
+    groups:reportRowsData().map(g=>({type:g.type,label:g.label,items:g.items.map(r=>({title:r.title,link:r.link||'',dl:r.dl||0,ar:r.arText||''}))})),
+  };
+}
+const PDF_HEX={required:'#ef4444',optional:'#d97706',embedded:'#0284c7',incompatible:'#dc2626',plain:'#059669'};
+const PDF_BG={required:'#fee2e2',optional:'#fef3c7',embedded:'#e0f2fe',incompatible:'#fee2e2',plain:'#d1fae5'};
+const PDF_FG={required:'#b91c1c',optional:'#b45309',embedded:'#0369a1',incompatible:'#dc2626',plain:'#047857'};
+function pdfCoverHtml(d,counts,dateStr){
+  const metaRows=d.meta.map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.18)"><span style="color:#93a4bd;font-size:13px;flex-shrink:0">${esc(k)}</span><span style="color:#e6edf7;font-size:13px;font-weight:600;text-align:left;word-break:break-all;direction:ltr">${esc(v)}</span></div>`).join('');
+  const cntCards=TYPE_ORDER.filter(t=>counts[t]).map(t=>`<div style="flex:1;background:rgba(255,255,255,.05);border:1px solid ${PDF_HEX[t]}66;border-radius:12px;padding:13px;text-align:center"><div style="font-size:25px;font-weight:800;color:${PDF_HEX[t]}">${counts[t]}</div><div style="font-size:11.5px;color:#93a4bd;margin-top:3px">${TYPE_AR[t]}</div></div>`).join('')
+    +(counts.plain?`<div style="flex:1;background:rgba(255,255,255,.05);border:1px solid ${PDF_HEX.plain}66;border-radius:12px;padding:13px;text-align:center"><div style="font-size:25px;font-weight:800;color:${PDF_HEX.plain}">${counts.plain}</div><div style="font-size:11.5px;color:#93a4bd;margin-top:3px">مودات الحزمة</div></div>`:'');
+  return `<div style="padding:46px 44px;display:flex;flex-direction:column;height:100%">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:15px;font-weight:800;color:#34d399">علاقات المودات — Minecraft Modpack Relations</div>
+      <div style="font-size:11.5px;color:#93a4bd">${esc(dateStr)}</div>
+    </div>
+    <div style="margin-top:60px">
+      <div style="font-size:34px;font-weight:800;color:#e6edf7;line-height:1.5">تقرير التبعيات (Relations)</div>
+      <div style="font-size:20px;font-weight:700;color:#34d399;margin-top:10px;line-height:1.6">${esc(d.title)}</div>
+      <div style="font-size:13px;color:#93a4bd;margin-top:6px">${esc(d.kindLabel)}${d.version?' — الإصدار '+esc(d.version):''}</div>
+    </div>
+    <div style="margin-top:32px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:6px 18px 8px">${metaRows}</div>
+    ${cntCards?`<div style="display:flex;gap:10px;margin-top:20px">${cntCards}</div>`:''}
+    ${d.packAr?`<div style="margin-top:20px;background:rgba(16,185,129,.08);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:14px 16px"><div style="font-size:12px;color:#34d399;font-weight:700;margin-bottom:6px">الشرح العربي (Gemini AI)</div><div style="font-size:13px;color:#d9f7e8;line-height:2;max-height:170px;overflow:hidden">${esc(d.packAr)}</div></div>`:''}
+    <div style="margin-top:auto;border-top:1px solid rgba(148,163,184,.18);padding-top:14px;font-size:11px;color:#93a4bd;line-height:2">
+      ${d.note?esc(d.note)+'<br>':''}${d.link?`رابط المشروع: <span style="direction:ltr">${esc(d.link)}</span><br>`:''}تم توليد هذا التقرير آلياً من موقع «علاقات المودات» — الترجمة العربية عبر Google Gemini.
+    </div>
+  </div>`;
+}
+function pdfListPageHtml(d,g,rows,startIdx,dateStr){
+  const color=PDF_HEX[g.type]||PDF_HEX.plain,bg=PDF_BG[g.type]||PDF_BG.plain,fg=PDF_FG[g.type]||PDF_FG.plain;
+  const rowsHtml=rows.map((r,i)=>{
+    const n=startIdx+i;
+    return `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:7px">
+      <div style="min-width:26px;height:26px;border-radius:8px;background:${bg};color:${fg};font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${n}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:#111827;line-height:1.6">${esc(r.title)}</div>
+        ${r.link?`<div style="font-size:9.5px;color:#6b7280;direction:ltr;text-align:left;word-break:break-all;margin-top:1px">${esc(r.link)}</div>`:''}
+        ${r.ar?`<div style="font-size:11.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;padding:4px 9px;margin-top:4px;line-height:1.8;max-height:64px;overflow:hidden">${esc(r.ar)}</div>`:''}
+      </div>
+      ${r.dl?`<div style="font-size:10.5px;color:#6b7280;flex-shrink:0;padding-top:4px;white-space:nowrap">${fmtNum(r.dl)} تحميل</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div style="padding:30px 40px 60px;height:100%">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #059669;padding-bottom:10px;margin-bottom:14px">
+      <div>
+        <div style="font-size:17px;font-weight:800;color:#111827">${esc(d.title)}</div>
+        <div style="font-size:11.5px;color:#6b7280;margin-top:2px">تقرير التبعيات — <b style="color:${color}">${esc(g.label)}</b> (${g.items.length})</div>
+      </div>
+      <div style="font-size:10.5px;color:#9ca3af;text-align:left">علاقات المودات<br>${esc(dateStr)}</div>
+    </div>
+    ${rowsHtml}
+  </div>`;
+}
+function pdfEmptyPageHtml(){
+  return `<div style="padding:40px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div style="font-size:22px;font-weight:800;color:#111827">لا توجد تبعيات مسجّلة</div>
+    <div style="font-size:13px;color:#6b7280;margin-top:10px;line-height:2;max-width:520px">لم يُسجَّل أي مود ضمن هذا القسم — قد تكون الحزمة مدمجة بالكامل أو أن مصدر البيانات لا يوفر القائمة.</div>
+  </div>`;
+}
+async function exportPdfReport(kind){
+  let d;
+  try{d=await buildReportData(kind);}catch(e){toast('تعذر جمع بيانات التقرير: '+esc(e.message),'error');return;}
+  if(!d){toast('لا توجد بيانات لتصديرها — افتح نافذة حزمة أولاً','info');return;}
+  toast('جاري توليد تقرير PDF… قد يستغرق ثوانٍ','info',3000);
+  try{
+    await (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,sleep(2500)]):Promise.resolve());
+  }catch(e){}
+  const dateStr=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+  const counts={};d.groups.forEach(g=>{counts[g.type]=g.items.length;});
+  const bodies=[{html:pdfCoverHtml(d,counts,dateStr),cover:true}];
+  window.__pdfReportData=d;window.__pdfReportDate=dateStr;
+  d.groups.forEach(g=>{
+    if(!g.items.length)return;
+    let buf=[],h=0,seen=0;
+    const flush=()=>{if(buf.length){bodies.push({html:pdfListPageHtml(d,g,buf,seen+1,dateStr)});seen+=buf.length;buf=[];h=0;}};
+    g.items.forEach(r=>{const rh=r.ar?88:56;if(h+rh>860)flush();buf.push(r);h+=rh;});
+    flush();
+  });
+  if(bodies.length===1)bodies.push({html:pdfEmptyPageHtml()});
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;top:0;left:-12000px;width:794px;z-index:-1;';
+  document.body.appendChild(host);
+  try{
+    const total=bodies.length;
+    const pageEls=[];
+    for(let i=0;i<total;i++){
+      const b=bodies[i];
+      const page=document.createElement('div');
+      page.style.cssText='width:794px;height:1123px;overflow:hidden;position:relative;direction:rtl;font-family:\'IBM Plex Sans Arabic\',Tahoma,sans-serif;background:'+(b.cover?'#0b1020':'#ffffff')+';color:'+(b.cover?'#e6edf7':'#111827');
+      page.innerHTML=b.html;
+      if(!b.cover){
+        page.insertAdjacentHTML('beforeend',`<div style="position:absolute;bottom:16px;left:40px;right:40px;display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;border-top:1px solid #e5e7eb;padding-top:8px"><span>تقرير التبعيات — علاقات المودات</span><span>صفحة ${i+1} من ${total}</span></div>`);
+      }
+      host.appendChild(page);
+      pageEls.push(page);
+    }
+    const fname='relations-'+((d.title||'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).toLowerCase()||'report')+'.pdf';
+    const size=await pagesToPdfDownload(pageEls,fname,2,paintReportPages);
+    toast('تم توليد التقرير ('+total+' صفحة، '+Math.round(size/1024)+' ك.ب) — تحقق من التنزيلات','success');
+  }catch(e){toast('فشل توليد PDF: '+esc(String(e&&e.message)||'خطأ غير معروف'),'error',6000);}
+  finally{host.remove();}
+}
+function exportTxt(){
+  if(!modal||!modal.rows.length){toast('لا توجد قائمة مودات لتنزيلها','info');return;}
+  const lines=['تقرير مودات الحزمة — موقع علاقات المودات',''];
+  if(modal.kind==='mrpack'&&modal.proj){
+    lines.push('الحزمة: '+modal.proj.title,'الرابط: https://modrinth.com/modpack/'+modal.proj.slug);
+    if(modal.currentVersion)lines.push('الإصدار: '+modal.currentVersion);
+  }else if(modal.meta){
+    const m=modal.meta;
+    if(m.name)lines.push('الحزمة: '+m.name);
+    if(m.mcVer)lines.push('نسخة ماين كرافت: '+m.mcVer);
+    if(m.loader)lines.push('المحمل: '+m.loader);
+    if(m.src)lines.push('الملف المرفوع: '+m.src);
+  }
+  lines.push('','==============================','');
+  reportRowsData().forEach(g=>{
+    lines.push('== '+g.label+' ('+g.items.length+') ==');
+    g.items.forEach(r=>{
+      lines.push('- '+r.title+(r.type?' ['+(TYPE_AR[r.type]||'')+']':'')+(r.link?' | '+r.link:''));
+      if(r.arText)lines.push('   شرح عربي: '+r.arText);
+    });
+    lines.push('');
+  });
+  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='modpack-relations-list.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('تم تنزيل القائمة النصية (TXT)','success');
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('#btnPdf,#btnTxtAll,#btnRelPdf,#btnModPdf,#btnZipAll');
+  if(!b||b.dataset.busy)return;
+  if(b.id==='btnTxtAll'){exportTxt();return;}
+  if(b.id==='btnZipAll'){b.dataset.busy='1';try{await downloadModsZip();}finally{b.dataset.busy='';}return;}
+  b.dataset.busy='1';const old=b.innerHTML;b.innerHTML='جاري التوليد…';
+  try{await exportPdfReport(b.id==='btnRelPdf'?'rel':(b.id==='btnModPdf'?'mrmod':'main'));}
+  finally{b.dataset.busy='';b.innerHTML=old;}
+});
+
+/* ============ الإعدادات ============ */
+function openSettings(){
+  $('#apiKey').value=SETTINGS.key||'';
+  $('#cfKey').value=SETTINGS.cfKey||'';
+  $('#aiModel').value=SETTINGS.model||'gemini-2.5-flash';
+  $('#updUrl').value=SETTINGS.manifestUrl||'';
+  $('#verNow').textContent='v'+APP_VERSION;
+  renderUpdStatus(LS.get('latestManifest',null));
+  $('#setResult').innerHTML='';
+  openOverlay('ovSet');
+}
+$('#btnSettings').addEventListener('click',openSettings);
+$('#btnGuide').addEventListener('click',openGuide);
+$('#btnUpdate').addEventListener('click',openUpdateCenter);
+$('#btnPrintGuide').addEventListener('click',printGuide);
+$('#btnGuidePdf').addEventListener('click',async e=>{
+  const b=e.currentTarget;if(b.dataset.busy)return;
+  b.dataset.busy='1';const old=b.innerHTML;b.innerHTML='جاري التوليد…';
+  try{await exportGuidePdf();}finally{b.dataset.busy='';b.innerHTML=old;}
+});
+$('#btnUcCheck').addEventListener('click',()=>checkForUpdates(true));
+$('#btnUcDl').addEventListener('click',()=>downloadUpdate());
+$('#btnOpenUpdCenter').addEventListener('click',()=>{closeOverlay('ovSet');openUpdateCenter();});
+$('#ucUrl').addEventListener('change',()=>{SETTINGS.manifestUrl=$('#ucUrl').value.trim();saveSettings();toast('تم حفظ رابط التحديث','success');});
+$('#btnUcUpload').addEventListener('click',()=>$('#ucFile').click());
+$('#ucFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';await handleUpdateFile(f);});
+$('#btnApplyUpdateFile').addEventListener('click',applyUpdateFileNow);
+$('#ftGuide').addEventListener('click',e=>{e.preventDefault();openGuide();});
+$('#ftUpdate').addEventListener('click',e=>{e.preventDefault();openUpdateCenter();});
+$('#btnEye').addEventListener('click',()=>{
+  const k=$('#apiKey');const show=k.type==='password';
+  k.type=show?'text':'password';$('#btnEye').textContent=show?'إخفاء':'إظهار';
+});
+$('#btnEyeCf').addEventListener('click',()=>{
+  const k=$('#cfKey');const show=k.type==='password';
+  k.type=show?'text':'password';$('#btnEyeCf').textContent=show?'إخفاء':'إظهار';
+});
+$('#btnSaveSet').addEventListener('click',()=>{
+  const before=SETTINGS.cfKey;
+  SETTINGS.key=$('#apiKey').value.trim();
+  SETTINGS.cfKey=$('#cfKey').value.trim();
+  SETTINGS.model=$('#aiModel').value;
+  SETTINGS.manifestUrl=$('#updUrl').value.trim();
+  saveSettings();
+  $('#setResult').innerHTML='<div class="toast success" style="position:static">تم الحفظ — جرب زر الترجمة الآن</div>';
+  toast('تم حفظ الإعدادات','success');
+  if(!before&&SETTINGS.cfKey){
+    toast('أصبح CurseForge الرسمي مفعّلاً — جاري تحميل قائمة الحزم الكاملة…','success',5000);
+    loadFeatured();
+  }
+  closeOverlay('ovSet');
+});
+$('#btnDelSet').addEventListener('click',()=>{
+  SETTINGS.key='';SETTINGS.cfKey='';saveSettings();
+  $('#apiKey').value='';$('#cfKey').value='';
+  $('#setResult').innerHTML='<div class="toast error" style="position:static">تم حذف المفاتيح</div>';
+});
+$('#btnTestCf').addEventListener('click',async()=>{
+  const key=$('#cfKey').value.trim();
+  if(!key){$('#setResult').innerHTML='<div class="toast error" style="position:static">أدخل مفتاح CurseForge أولاً</div>';return;}
+  $('#setResult').innerHTML='<div class="toast info" style="position:static">جاري اختبار مفتاح CurseForge…</div>';
+  const old=SETTINGS.cfKey;
+  SETTINGS.cfKey=key;
+  try{
+    const g=await cfApi('games/432');
+    const gname=(g&&g.data&&g.data.name)||'Minecraft';
+    $('#setResult').innerHTML=`<div class="toast success" style="position:static"><b>مفتاح CurseForge يعمل!</b><br>تم التعرف على اللعبة: ${esc(gname)} — أصبح التصفح الكامل من curseforge.com مفعّلاً</div>`;
+    saveSettings();
+  }catch(e){
+    SETTINGS.cfKey=old;
+    const raw=String(e.message||'فشل الاختبار');
+    const friendly=/40[13]/.test(raw)?'المفتاح غير صالح أو غير مُفعّل — تأكد من نسخه كاملاً من console.curseforge.com':raw;
+    $('#setResult').innerHTML=`<div class="toast error" style="position:static">${esc(friendly)}<br>تأكد من نسخ المفتاح كاملاً من console.curseforge.com (يبدأ بـ $2a$10$)</div>`;
+  }
+});
+$('#btnTestKey').addEventListener('click',async()=>{
+  const key=$('#apiKey').value.trim(),model=$('#aiModel').value;
+  if(!key){$('#setResult').innerHTML='<div class="toast error" style="position:static">أدخل المفتاح أولاً</div>';return;}
+  $('#setResult').innerHTML='<div class="toast info" style="position:static">جاري الاختبار…</div>';
+  const old={key:SETTINGS.key,model:SETTINGS.model};
+  SETTINGS.key=key;SETTINGS.model=model;
+  try{
+    const t=await geminiTranslate('Just Enough Items (JEI) is an item and recipe viewing mod for Minecraft.');
+    $('#setResult').innerHTML=`<div class="toast success" style="position:static"><b>المفتاح يعمل!</b><br>${esc(t)}</div>`;
+    saveSettings();
+  }catch(e){
+    SETTINGS=old;
+    $('#setResult').innerHTML=`<div class="toast error" style="position:static">${esc(e.message||'فشل الاختبار')}</div>`;
+  }
+});
+
+/* ============ الدليل + مركز التحديث (قسمان مدمجان) ============ */
+function openGuide(){openOverlay('ovGuide');$('#ovGuide').scrollTop=0;}
+function openUpdateCenter(){
+  $('#ucVerInst').textContent='v'+APP_VERSION;
+  $('#ucUrl').value=SETTINGS.manifestUrl||'';
+  renderUpdStatus(LS.get('latestManifest',null));
+  openOverlay('ovUpdate');$('#ovUpdate').scrollTop=0;
+}
+function renderUpdateCenter(m){
+  const inst=$('#ucVerInst'),lat=$('#ucVerLatest'),st=$('#ucStatus'),dl=$('#btnUcDl');
+  if(!inst||!st)return;
+  inst.textContent='v'+APP_VERSION;
+  lat.textContent=m?('v'+m.version):'—';
+  dl.style.display='none';
+  if(!m){st.className='uc-status';st.textContent='اضغط «تحقق الآن» لفحص وجود نسخة أحدث من الموقع.';return;}
+  const notes=(m.notes&&m.notes.length)?'<div class="uc-notes">'+m.notes.map(n=>'• '+esc(n)).join('<br>')+'</div>':'';
+  if(compareSemver(m.version,APP_VERSION)>0){
+    st.className='uc-status ok';
+    st.innerHTML='<b>يوجد تحديث جديد!</b> النسخة <b style="direction:ltr;display:inline-block">'+esc(m.version)+'</b>'+(m.publishedAt?' (نُشرت '+esc(m.publishedAt)+')':'')+notes;
+    dl.style.display='';
+  }else{
+    st.className='uc-status ok';
+    st.innerHTML='أنت تستخدم أحدث نسخة بالفعل (<b style="direction:ltr;display:inline-block">'+esc(APP_VERSION)+'</b>) — لا حاجة لأي إجراء.';
+  }
+}
+function fillGuidePrint(){
+  const area=$('#printArea');if(!area)return;
+  area.innerHTML='<div class="gp-head"><div class="gp-t">دليل موقع علاقات المودات</div><div class="gp-s">Minecraft Modpack Relations — Official Usage Guide</div><div class="gp-m">الإصدار v'+APP_VERSION+' · ديسمبر 2026 · ملف HTML واحد يعمل في المتصفح مباشرة</div></div>'+
+    $('#guideBody').innerHTML+
+    '<div class="gp-end">علاقات المودات — النسخة v'+APP_VERSION+' · أداة مجانية غير تابعة لـ Mojang أو Microsoft أو Overwolf</div>';
+}
+function printGuide(){fillGuidePrint();window.print();}
+
+/* ===== توليد ملف PDF حقيقي من الدليل — مضمن بالكامل ويعمل دون إنترنت ===== */
+const GUIDE_PDF_CSS=`:root{--faint:#64748b}
+.gpage{width:794px;height:1123px;overflow:hidden;position:relative;direction:rtl;background:#ffffff;color:#1e293b;font-family:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;font-size:12px;line-height:1.85;box-sizing:border-box;padding:36px 46px 58px;text-align:right}
+.gpage *{box-sizing:border-box;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.gpage .gp-head{border-bottom:2.5px solid #10b981;padding-bottom:12px;margin-bottom:16px}
+.gpage .gp-t{font-size:23px;font-weight:800;color:#065f46}
+.gpage .gp-s{font-size:11px;color:#475569;margin-top:3px;direction:ltr;text-align:left}
+.gpage .gp-m{font-size:11px;color:#64748b;margin-top:4px}
+.gpage .gintro,.gpage .gmeta,.gpage .gbadge,.gpage .gmcard{display:none!important}
+.gpage .gsec{margin-top:15px}
+.gpage .gsec-tag{background:#ecfdf5;border:1px solid #6ee7b7;color:#047857;font-size:10px;padding:2px 10px;font-weight:700;display:inline-block;border-radius:99px}
+.gpage .gsec-title{font-size:16.5px;font-weight:700;color:#0f172a;margin:6px 0 3px;line-height:1.5}
+.gpage .gsec-title b{color:#059669}
+.gpage .gdivider{background:#d1fae5;height:1.5px;margin:6px 0 10px;border-radius:2px}
+.gpage .gbody-text{color:#334155;font-size:11.5px;line-height:1.9;margin-bottom:9px}
+.gpage .gbody-text b{color:#0f172a}
+.gpage .gcard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px;margin-bottom:9px}
+.gpage .gcard h4{font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.gpage .gcard h4 .n{display:inline-flex;width:22px;height:22px;border-radius:7px;margin-inline-end:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#047857;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:-4px}
+.gpage .gcard p{color:#475569;font-size:11px;line-height:1.85;margin:0}
+.gpage .gcard p b{color:#0f172a}
+.gpage .gsteps{counter-reset:gst;margin:4px 0 12px;padding:0;list-style:none}
+.gpage .gsteps li{counter-increment:gst;position:relative;padding-inline-start:36px;margin-bottom:6px;color:#334155;font-size:11px;line-height:1.9;list-style:none}
+.gpage .gsteps li::before{content:counter(gst);position:absolute;inset-inline-start:0;top:4px;width:22px;height:22px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#047857;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.gpage .gsteps li b{color:#0f172a}
+.gpage .gchips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.gpage .gchip{flex:1 1 150px;min-width:150px;border-radius:11px;padding:8px 11px;border:1px solid #e2e8f0;background:#f8fafc}
+.gpage .gchip .t{font-size:12px;font-weight:700;margin-bottom:2px;color:#0f172a}
+.gpage .gchip .d{color:#475569;font-size:10.5px;line-height:1.8}
+.gpage .gchip.req{border-color:#fca5a5}.gpage .gchip.req .t{color:#b91c1c}
+.gpage .gchip.opt{border-color:#fcd34d}.gpage .gchip.opt .t{color:#b45309}
+.gpage .gchip.emb{border-color:#7dd3fc}.gpage .gchip.emb .t{color:#0369a1}
+.gpage .gchip.inc{border-color:#f87171}.gpage .gchip.inc .t{color:#b91c1c}
+.gpage .gcodebox{direction:ltr;text-align:left;font-family:monospace;font-size:9.5px;line-height:1.7;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;color:#0f172a;margin:8px 0 10px;white-space:pre-wrap}
+.gpage .gcodebox .lbl{display:block;direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:11px;color:#64748b;margin-bottom:7px}
+.gpage .gtip{border-inline-start:3px solid #10b981;background:#ecfdf5;color:#065f46;border-radius:10px;padding:10px 13px;font-size:11.5px;line-height:1.9;margin:0 0 10px}
+.gpage .gtip b{color:#047857}
+.gpage .gwarn{border-inline-start:3px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:10px;padding:10px 13px;font-size:11.5px;line-height:1.9;margin:0 0 10px}
+.gpage .gwarn b{color:#b45309}
+.gpage .gend{background:#f8fafc;border:1px solid #d1fae5;border-radius:14px;color:#334155;text-align:center;padding:14px;margin-top:16px}
+.gpage .gend h3{color:#0f172a;font-size:14px;font-weight:700;margin-bottom:8px}
+.gpage .gend h3 b{color:#059669}
+.gpage .gend p{color:#475569;font-size:11px;max-width:none;margin:0 auto;line-height:2}
+.gpage .gp-foot{position:absolute;bottom:18px;left:40px;right:40px;display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:7px}`;
+async function exportGuidePdf(){
+  if(!$('#guideBody')){toast('تعذر العثور على محتوى الدليل','error');return;}
+  toast('جاري توليد ملف PDF للدليل… قد يستغرق ثوانٍ','info',3000);
+  const meas=document.createElement('div');
+  meas.style.cssText='position:fixed;top:0;left:-12000px;width:794px;z-index:-1;';
+  document.body.appendChild(meas);
+  try{
+    try{await(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,sleep(2500)]):Promise.resolve());}catch(e){}
+    const pageCss='<style>'+GUIDE_PDF_CSS+'</style>';
+    const head='<div class="gp-head"><div class="gp-t">دليل موقع علاقات المودات</div><div class="gp-s">Minecraft Modpack Relations — Official Usage Guide</div><div class="gp-m">الإصدار v'+APP_VERSION+' · ديسمبر 2026 · ملف HTML واحد يعمل في المتصفح مباشرة</div></div>';
+    const end='<div class="gp-end">علاقات المودات — النسخة v'+APP_VERSION+' · أداة مجانية غير تابعة لـ Mojang أو Microsoft أو Overwolf</div>';
+    const probe=document.createElement('div');
+    probe.className='gpage';
+    probe.innerHTML=pageCss+head+$('#guideBody').innerHTML+end;
+    meas.appendChild(probe);
+    const blocks=Array.from(probe.children).filter(el=>el.tagName!=='STYLE');
+    const BUDGET=1123-36-58-10;
+    const blockH=el=>{const cs=getComputedStyle(el);return el.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);};
+    const pageSets=[];let cur=[],curH=0;
+    const flushPage=()=>{if(cur.length){pageSets.push(cur);cur=[];curH=0;}};
+    for(let i=0;i<blocks.length;i++){
+      const el=blocks[i],bh=blockH(el);
+      if(bh<=0)continue;
+      let need=bh;
+      if(el.classList&&el.classList.contains('gsec')&&blocks[i+1])need+=blockH(blocks[i+1]);
+      if(curH+need>BUDGET&&cur.length)flushPage();
+      cur.push(el);curH+=bh;
+    }
+    flushPage();
+    if(!pageSets.length)throw new Error('لا يوجد محتوى لتحويله');
+    const total=pageSets.length;
+    const pageEls=pageSets.map((set,i)=>{
+      const p=document.createElement('div');
+      p.className='gpage';
+      p.innerHTML=pageCss;
+      set.forEach(el=>p.appendChild(el));
+      p.insertAdjacentHTML('beforeend','<div class="gp-foot"><span>دليل الاستخدام — موقع علاقات المودات</span><span>صفحة '+(i+1)+' من '+total+'</span></div>');
+      meas.appendChild(p);
+      return p;
+    });
+    probe.remove();
+    const size=await pagesToPdfDownload(pageEls,'minecraft-modpack-guide-v'+APP_VERSION+'.pdf',2,scale=>paintGuidePages(scale,blocks));
+    toast('تم توليد ملف PDF للدليل ('+total+' صفحة، '+Math.round(size/1024)+' ك.ب) — تحقق من التنزيلات','success');
+  }catch(e){toast('فشل توليد PDF للدليل: '+esc(String(e&&e.message)||'خطأ غير معروف'),'error',8000);}
+  finally{meas.remove();}
+}
+
+/* ============ التشغيل ============ */
+updateKeyDot();
+updateCfBanner();
+$('#btnMore').addEventListener('click',loadMore);
+$('#btnOpenSetCf').addEventListener('click',()=>openSettings());
+$('#ftVer').textContent='v'+APP_VERSION;
+$('#ftCheckUpd').addEventListener('click',e=>{e.preventDefault();openUpdateCenter();checkForUpdates(true);});
+$('#btnUpdNow').addEventListener('click',()=>downloadUpdate());
+$('#btnUpdLater').addEventListener('click',()=>{$('#updBanner').style.display='none';});
+$('#btnCheckUpd').addEventListener('click',()=>checkForUpdates(true));
+$('#btnUpdGet').addEventListener('click',()=>downloadUpdate());
+LS.set('appVersion',APP_VERSION);
+/* لافتة "حفظ الملف الجديد" بعد تطبيق تحديث مرفوع مباشرة */
+try{
+  let lv=null;
+  try{
+    if(sessionStorage.getItem('mrLiveUpdate')==='1'){
+      lv=sessionStorage.getItem('mrLiveVer')||APP_VERSION;
+      try{sessionStorage.removeItem('mrLiveUpdate');}catch(e){}
+    }
+  }catch(e){}
+  /* بديل: رقم النسخة من هاش الرابط (يستخدم عند حظر التخزين في صفحات blob) */
+  if(!lv&&location.hash&&location.hash.indexOf('#applied-v')===0){
+    lv=decodeURIComponent(location.hash.slice(10))||APP_VERSION;
+  }
+  if(lv){
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    setTimeout(()=>showLiveSaveBanner(lv),400);
+  }
+}catch(e){}
+loadFeatured();
+/* تلميح أول مرة: افتح الدليل */
+if(!LS.get('guideSeen',false)){LS.set('guideSeen',true);setTimeout(()=>toast('مرحباً بك! افتح <b>دليل الاستخدام</b> من الزر أعلى الصفحة لشرح كل الميزات بالعربية','info',9000),2500);}
+/* فحص التحديثات تلقائياً مرة كل 20 ساعة */
+if(Date.now()-(LS.get('lastUpdateCheck',0)||0)>20*3600e3)checkForUpdates(false);
+else renderUpdStatus(LS.get('latestManifest',null));
+
+
+
+</script>
+</body>
+</html>
